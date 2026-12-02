@@ -1,4 +1,4 @@
-# Build a setup payload
+﻿# Build a setup payload
 
 From a reviewed public source checkout, first build the engine separately. The
 packager does not compile, install, launch the game, download dependencies or edit
@@ -25,17 +25,7 @@ ZIP entries have stable timestamps and ordering; binary build reproducibility an
 cross-runtime compression identity are separate concerns. This script produces
 the backend ZIP payload, not the graphical setup executable.
 
-## Graphical installer
 
-Build the Windows Forms executable with the .NET Framework compiler:
+Release 0.5 packaging accepts `-Version 0.5.0-preview.1 -SourceTag v0.5.0-preview.1` (matching defaults). Native banner remains 0.4-dev because the measured executable must not be rebuilt merely to relabel it.
 
-```powershell
-powershell -NoProfile -File .\installer\Build-Setup.ps1 -PayloadZip .\BlackSignal-0.4-payload.zip -OutputExe .\BlackSignal-Setup.exe
-```
-
-The build embeds the payload, its SHA-256 and the original Black Signal icon.
-Run `BlackSignal-Setup.exe --self-test --report=C:\Temp\setup-selftest.txt`
-to verify argument quoting, archive traversal rejection and payload checks.
-`Test-Backend.ps1` provides isolated backend fixtures. `Test-SetupIntegration.cs`
-exercises the actual embedded payload against temporary game/MO2 fixtures;
-it requires explicit setup and local Discord DLL paths and never launches a game.
+Add `-ValidationReport <analyzer-result.json>` only with the final `black-signal-native-ab-v1` report produced by the native paired-run analyzer. Packaging requires PASS, exact executable SHA256, at least three consistent pairs, matching XML/AO treatment flags and complete native enable/no-fallback evidence. It copies a sanitized numeric VALIDATION.json and source-report digest into the payload and enables only XML/AO defaults. Missing report leaves defaults off; malformed/mismatched report fails before staging. No switch can assert validation without a report. A valid measurement is not a universal speedup or display-FPS claim.

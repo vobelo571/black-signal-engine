@@ -9,6 +9,7 @@
 #include "client_spawn_manager.h"
 #include "../xrEngine/xr_object.h"
 #include "../xrEngine/IGame_Persistent.h"
+#include "../xrEngine/black_signal_slow_profile.h"
 
 void CLevel::cl_Process_Spawn(NET_Packet& P)
 {
@@ -16,17 +17,23 @@ void CLevel::cl_Process_Spawn(NET_Packet& P)
 	shared_str s_name;
 	P.r_stringZ(s_name);
 	PROF_EVENT("CLevel::cl_Process_Spawn", PROF_CAT(GameLogic));
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::SlowScope bs_spawn("cl_process_spawn", bs_detail, s_name.c_str());
 
 	//Msg("cl_Process_Spawn spawning %s", s_name.c_str());
 
 	// Create DC (xrSE)
-	CSE_Abstract* E = F_entity_Create(*s_name);
+	CSE_Abstract* E;
+    { black_signal::SlowScope bs_stage("spawn_entity_create", bs_detail, s_name.c_str()); E = F_entity_Create(*s_name); }
 	R_ASSERT2(E, *s_name);
 
 
-	E->Spawn_Read(P);
-	if (E->s_flags.is(M_SPAWN_UPDATE))
-		E->UPDATE_Read(P);
+    {
+        black_signal::SlowScope bs_stage("spawn_entity_read", bs_detail, s_name.c_str());
+        E->Spawn_Read(P);
+        if (E->s_flags.is(M_SPAWN_UPDATE))
+            E->UPDATE_Read(P);
+    }
 
 	if (!E->match_configuration())
 	{
@@ -87,6 +94,8 @@ void CLevel::g_cl_Spawn(LPCSTR name, u8 rp, u16 flags, Fvector pos)
 
 void CLevel::g_sv_Spawn(CSE_Abstract* E)
 {
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::SlowScope bs_spawn("g_sv_spawn", bs_detail, E->s_name.c_str());
 #ifdef DEBUG_MEMORY_MANAGER
 	size_t							E_mem = 0;
 	if (g_bMEMO)	{
@@ -109,7 +118,8 @@ void CLevel::g_sv_Spawn(CSE_Abstract* E)
 
 	// Client spawn
 	//	T.Start		();
-	CObject* O = Objects.Create(*E->s_name);
+	CObject* O;
+    { black_signal::SlowScope bs_stage("spawn_object_create_load", bs_detail, E->s_name.c_str()); O = Objects.Create(*E->s_name); }
 	// Msg				("--spawn--CREATE: %f ms",1000.f*T.GetAsync());
 
 	//	T.Start		();
@@ -123,7 +133,9 @@ void CLevel::g_sv_Spawn(CSE_Abstract* E)
         return;
     }
 
-	if (!O->net_Spawn(E))
+    bool bs_spawn_result;
+    { black_signal::SlowScope bs_stage("spawn_net_spawn", bs_detail, E->s_name.c_str()); bs_spawn_result = O->net_Spawn(E); }
+	if (!bs_spawn_result)
 	{
         Msg("! Failed to spawn entity '%s', net_Spawn failed", *E->s_name);
 		O->net_Destroy();
@@ -145,7 +157,7 @@ void CLevel::g_sv_Spawn(CSE_Abstract* E)
 #endif // DEBUG_MEMORY_MANAGER
 
 		if (!g_dedicated_server)
-			client_spawn_manager().callback(O);
+        { black_signal::SlowScope bs_stage("spawn_client_callback", bs_detail, E->s_name.c_str()); client_spawn_manager().callback(O); }
 		//Msg			("--spawn--SPAWN: %f ms",1000.f*T.GetAsync());
 
 		if ((E->s_flags.is(M_SPAWN_OBJECT_LOCAL)) &&

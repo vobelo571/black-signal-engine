@@ -154,12 +154,12 @@ namespace BlackSignalSetup
     internal sealed class SetupForm : Form
     {
         readonly TextBox mo2 = new TextBox(), game = new TextBox(), output = new TextBox();
-        readonly Button install = new Button(), launch = new Button(), browseMo2 = new Button(), browseGame = new Button();
+        readonly Button rollbackUpdate = new Button(), install = new Button(), launch = new Button(), browseMo2 = new Button(), browseGame = new Button();
         readonly Label status = new Label();
         readonly ProgressBar progress = new ProgressBar();
         readonly CheckBox light = new CheckBox(), desktopShortcut = new CheckBox();
         readonly object logLock = new object();
-        bool busy;
+        bool busy, rollbackOperation;
         string launcher, logPath;
         public SetupForm(bool smoke)
         {
@@ -167,7 +167,7 @@ namespace BlackSignalSetup
             {
                 if(iconStream!=null)using(Icon icon=new Icon(iconStream,new Size(32,32)))Icon=(Icon)icon.Clone();
             }
-            Text = "Black Signal 0.4 — установка";
+            Text = "Black Signal — установка и обновление";
             Font = new Font("Segoe UI", 10F);
             Size = new Size(920, 766); MinimumSize = new Size(780, 676);
             StartPosition = FormStartPosition.CenterScreen;
@@ -178,8 +178,8 @@ namespace BlackSignalSetup
             int[] heights = {44,48,30,40,30,40,62,48,34,10};
             for (int i=0;i<heights.Length;i++) layout.RowStyles.Add(new RowStyle(SizeType.Absolute,heights[i]));
             layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));
-            Label title = new Label { Text="BLACK SIGNAL  0.4", Dock=DockStyle.Fill, Font=new Font("Segoe UI",21F,FontStyle.Bold), AutoSize=false };
-            Label subtitle = new Label { Text="Экспериментальная сборка движка и мягкий контраст листвы.\r\nОригинальная установка сохраняется. Прирост FPS не гарантируется.", Dock=DockStyle.Fill, AutoSize=false };
+            Label title = new Label { Text="BLACK SIGNAL", Dock=DockStyle.Fill, Font=new Font("Segoe UI",21F,FontStyle.Bold), AutoSize=false };
+            Label subtitle = new Label { Text="Отдельный движок для GAMMA. Обновление сохраняет ваши настройки и сохранения.\r\nОригинальная установка остаётся на месте.", Dock=DockStyle.Fill, AutoSize=false };
             layout.Controls.Add(title,0,0); layout.Controls.Add(subtitle,0,1);
             layout.Controls.Add(new Label {Text="Папка GAMMA / Mod Organizer 2", Dock=DockStyle.Fill, TextAlign=ContentAlignment.MiddleLeft},0,2);
             layout.Controls.Add(PathRow(mo2,browseMo2, delegate { Choose(mo2,true); }),0,3);
@@ -195,9 +195,10 @@ namespace BlackSignalSetup
             options.Controls.Add(desktopShortcut,0,1); options.SetColumnSpan(desktopShortcut,2);
             layout.Controls.Add(options,0,6);
             FlowLayoutPanel buttons = new FlowLayoutPanel {Dock=DockStyle.Fill, WrapContents=false};
-            install.Text="Установить Black Signal"; install.AutoSize=true; install.Height=38; install.Padding=new Padding(12,5,12,5);
+            install.Text="Установить / обновить"; install.AutoSize=true; install.Height=38; install.Padding=new Padding(12,5,12,5);
             launch.Text="Запустить Black Signal"; launch.AutoSize=true; launch.Height=38; launch.Padding=new Padding(12,5,12,5); launch.Enabled=false;
-            buttons.Controls.Add(install); buttons.Controls.Add(launch); layout.Controls.Add(buttons,0,7);
+            rollbackUpdate.Text="Вернуть прошлую версию"; rollbackUpdate.AutoSize=true; rollbackUpdate.Height=38; rollbackUpdate.Padding=new Padding(8,5,8,5);
+            buttons.Controls.Add(install); buttons.Controls.Add(launch); buttons.Controls.Add(rollbackUpdate); layout.Controls.Add(buttons,0,7);
             status.Text="Укажите папки и нажмите «Установить»."; status.Dock=DockStyle.Fill; status.AutoEllipsis=true; status.TextAlign=ContentAlignment.MiddleLeft;
             layout.Controls.Add(status,0,8);
             progress.Dock=DockStyle.Fill; progress.Style=ProgressBarStyle.Marquee; progress.MarqueeAnimationSpeed=0; layout.Controls.Add(progress,0,9);
@@ -207,6 +208,8 @@ namespace BlackSignalSetup
             game.Text=SafeIO.DetectGame(mo2.Text);
             if (String.IsNullOrEmpty(game.Text) && Directory.Exists(@"D:\Anomaly")) game.Text=@"D:\Anomaly";
             install.Click += async delegate { await InstallAsync(); };
+            rollbackUpdate.Click += async delegate { await InstallAsync(true); };
+            game.TextChanged += delegate {RefreshRollback();}; RefreshRollback();
             launch.Click += delegate {
                 try { if (!String.IsNullOrEmpty(launcher) && File.Exists(launcher)) Process.Start(new ProcessStartInfo(launcher) {UseShellExecute=true}); }
                 catch (Exception ex) { MessageBox.Show(this,ex.Message,"Не удалось запустить",MessageBoxButtons.OK,MessageBoxIcon.Error); }
@@ -260,7 +263,11 @@ namespace BlackSignalSetup
                 output.AppendText(text+Environment.NewLine);
             });
         }
-        async Task InstallAsync()
+        void RefreshRollback()
+        {
+            rollbackUpdate.Enabled=!busy && File.Exists(Path.Combine(game.Text,"bin-blacksignal","update-transaction.json"));
+        }
+        async Task InstallAsync(bool rollback=false)
         {
             string mo2Root, gameRoot;
             try
@@ -281,9 +288,10 @@ namespace BlackSignalSetup
                 if(!Directory.Exists(Path.Combine(gameRoot,"gamedata")) && !Directory.Exists(Path.Combine(gameRoot,"db")))throw new IOException("Укажите корневую папку Anomaly (с db или gamedata).");
             }
             catch(Exception ex){status.Text=ex.Message;MessageBox.Show(this,ex.Message,"Проверьте папки",MessageBoxButtons.OK,MessageBoxIcon.Warning);return;}
+            rollbackOperation=rollback;
             bool createShortcut=desktopShortcut.Checked; // Capture on UI thread before Task.Run.
             desktopShortcut.Enabled=false;
-            busy=true; install.Enabled=false;launch.Enabled=false;mo2.Enabled=false;game.Enabled=false;browseMo2.Enabled=false;browseGame.Enabled=false;
+            busy=true; rollbackUpdate.Enabled=false; install.Enabled=false;launch.Enabled=false;mo2.Enabled=false;game.Enabled=false;browseMo2.Enabled=false;browseGame.Enabled=false;
             progress.MarqueeAnimationSpeed=30;status.Text="Проверка комплекта и установка…";output.Clear();launcher=null;
             try
             {
@@ -297,7 +305,7 @@ namespace BlackSignalSetup
                 if(logPath!=null)Log("Журнал сохранён: "+logPath);
                 MessageBox.Show(this,ex.Message+(logPath==null ? "" : "\r\n\r\nЖурнал: "+logPath),"Установка остановлена",MessageBoxButtons.OK,MessageBoxIcon.Error);
             }
-            finally {busy=false;desktopShortcut.Enabled=true;install.Enabled=true;mo2.Enabled=true;game.Enabled=true;browseMo2.Enabled=true;browseGame.Enabled=true;progress.MarqueeAnimationSpeed=0;}
+            finally {busy=false;desktopShortcut.Enabled=true;install.Enabled=true;mo2.Enabled=true;game.Enabled=true;browseMo2.Enabled=true;browseGame.Enabled=true;progress.MarqueeAnimationSpeed=0;RefreshRollback();}
         }
         string RunBackend(string mo2Root,string gameRoot,bool createShortcut)
         {
@@ -306,7 +314,7 @@ namespace BlackSignalSetup
             string work=Path.Combine(parent,Guid.NewGuid().ToString("N"));
             if(Directory.Exists(work))throw new IOException("Каталог сеанса уже существует.");
             Directory.CreateDirectory(work);logPath=Path.Combine(work,"setup.log");
-            Log("Black Signal 0.4 — начало установки");Log("GAMMA: "+mo2Root);Log("Anomaly: "+gameRoot);
+            Log("Black Signal — начало операции");Log("GAMMA: "+mo2Root);Log("Anomaly: "+gameRoot);
             Assembly assembly=Assembly.GetExecutingAssembly();
             using(Stream input=assembly.GetManifestResourceStream("BlackSignal.Payload.zip"))SafeIO.VerifyPayload(input,BuildInfo.PayloadSha256);
             string payload=Path.Combine(work,"payload");
@@ -316,7 +324,7 @@ namespace BlackSignalSetup
             string powershell=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),@"WindowsPowerShell\v1.0\powershell.exe");
             string expectedLauncher=Path.GetFullPath(Path.Combine(gameRoot,"bin-blacksignal","Launch-BlackSignal.cmd"));
             string success=null;
-            List<string> backendArguments=new List<string>(new[]{"-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File",script,"-Mode","Apply","-PackagePath",payload,"-GameRoot",gameRoot,"-MO2Root",mo2Root});
+            List<string> backendArguments=new List<string>(new[]{"-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File",script,"-Mode",rollbackOperation ? "RollbackUpdate" : "Auto","-PackagePath",payload,"-GameRoot",gameRoot,"-MO2Root",mo2Root});
             if(!createShortcut)backendArguments.Add("-NoDesktopShortcut");
             ProcessStartInfo start=new ProcessStartInfo(powershell,SafeIO.Arguments(backendArguments.ToArray()));
             // Windows PowerShell must construct its own module search paths. A GUI

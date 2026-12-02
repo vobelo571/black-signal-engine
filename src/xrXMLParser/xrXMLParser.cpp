@@ -2,6 +2,7 @@
 #pragma hdrstop
 
 #include "xrXMLParser.h"
+#include "../xrEngine/black_signal_profile.h"
 
 extern bool XMLLuaCallback(CXml &m_xml, LPCSTR xml_string);
 
@@ -120,6 +121,7 @@ void CXml::Load(LPCSTR path_alias, LPCSTR path, LPCSTR _xml_filename)
 //инициализация и загрузка XML файла
 void CXml::Load(LPCSTR path, LPCSTR xml_filename)
 {
+    black_signal::ProfileSpan bs_xml_load(xml_filename);
 	xr_strcpy(m_xml_file_name, xml_filename);
 	// Load and parse xml file
 
@@ -148,6 +150,7 @@ void CXml::Load(LPCSTR path, LPCSTR xml_filename)
 
 void CXml::LoadFromString(LPCSTR xml_string)
 {
+    black_signal::ProfileSpan bs_xml_parse("xml_parse_string");
 	ClearInternal();
 	m_Doc.Parse(&m_Doc, xml_string);
 	if (m_Doc.Error())

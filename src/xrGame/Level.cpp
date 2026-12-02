@@ -1,4 +1,6 @@
 #include "pch_script.h"
+#include "xrEngine/black_signal_frame_profile.h"
+#include "xrEngine/black_signal_slow_profile.h"
 #include "xrEngine/FDemoRecord.h"
 #include "xrEngine/FDemoPlay.h"
 #include "xrEngine/Environment.h"
@@ -569,7 +571,24 @@ void CLevel::SortSpawnEventsQueue()
 {
     xrSRWLockGuard g(prefetch_lock);
     auto& queue = spawn_events->queue;
-    std::stable_sort(queue.begin(), queue.end(), [this](const NET_Event& a, const NET_Event& b) { return SpawnEventCompare(a, b); });
+    if (black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame))
+    {
+        std::uint64_t comparisons = 0, priority_parses = 0;
+        const auto begin = black_signal::profile_time_us();
+        std::stable_sort(queue.begin(), queue.end(), [this, &comparisons, &priority_parses](const NET_Event& a, const NET_Event& b)
+        {
+            ++comparisons;
+            priority_parses += static_cast<unsigned>(a.ID == M_SPAWN) + static_cast<unsigned>(b.ID == M_SPAWN);
+            return SpawnEventCompare(a, b);
+        });
+        const auto end = black_signal::profile_time_us();
+        Msg("BS_SPAWN_SORT v=1 frame=%u precache=%u queue=%llu comparisons=%llu priority_parses=%llu duration_us=%llu",
+            Device.dwFrame, Device.dwPrecacheFrame, static_cast<unsigned long long>(queue.size()),
+            static_cast<unsigned long long>(comparisons), static_cast<unsigned long long>(priority_parses),
+            static_cast<unsigned long long>(end - begin));
+    }
+    else
+        std::stable_sort(queue.begin(), queue.end(), [this](const NET_Event& a, const NET_Event& b) { return SpawnEventCompare(a, b); });
 }
 
 void CLevel::ProcessPrefetchEvents(void* args)
@@ -765,6 +784,8 @@ void CLevel::ProcessSpawnEvents()
 void CLevel::ProcessGameEvents()
 {
 	PROF_EVENT("ProcessGameEvents", PROF_CAT(GameLogic));
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::SlowBatch bs_events("game_events_items", bs_detail);
 
 	xr_vector<NET_Event> events_to_process;
 	xr_vector<prefetch_event> events_to_prefetch;
@@ -784,10 +805,22 @@ void CLevel::ProcessGameEvents()
 			u16 ID = it->ID;
 			u16 dest = it->destination;
 			u16 type = it->type;
+			black_signal::SlowScope bs_event("game_event", bs_detail, nullptr, &bs_events,
+				ID, ID == M_EVENT ? dest : 0);
 
 			auto data = make_intrusive<ProcessGameEventsData>();
 			auto& P = data->P;
 			it->implication(P);
+            if (bs_detail && ID == M_SPAWN)
+            {
+                const u32 saved_position = P.r_pos;
+                u16 message;
+                shared_str section;
+                P.r_begin(message);
+                P.r_stringZ(section);
+                P.r_pos = saved_position;
+                bs_event.label(section.c_str());
+            }
 
 //AVO: spawn antifreeze implementation, originally by alpet, reritten by demonized
 #ifdef SPAWN_ANTIFREEZE
@@ -1055,9 +1088,11 @@ extern std::atomic<u32> g_prof_binder_updates;
 void CLevel::OnFrame()
 {
 	PROF_EVENT("CLevel::OnFrame()", PROF_CAT(GameLogic));
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::FrameScope bs_level("level_on_frame", bs_detail, Device.dwFrame, Device.dwPrecacheFrame);
 
     // demonized: update wallmarks before rendering
-    ::Render->update_Wallmarks();
+    { black_signal::FrameScope bs_scope("level_wallmarks", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ::Render->update_Wallmarks(); }
 
 #ifdef DEBUG_MEMORY_MANAGER
     debug_memory_guard __guard__;
@@ -1073,7 +1108,7 @@ void CLevel::OnFrame()
 		psDeviceFlags.set(rsDisableObjectsAsCrows, false);
 	// commit events from bullet manager from prev-frame
 	Device.Statistic->TEST0.Begin();
-	BulletManager().CommitEvents();
+	{ black_signal::FrameScope bs_scope("level_bullet_commit", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); BulletManager().CommitEvents(); }
 	Device.Statistic->TEST0.End();
 	// Client receive
 	if (net_isDisconnected())
@@ -1091,11 +1126,11 @@ void CLevel::OnFrame()
 	else
 	{
 		Device.Statistic->netClient1.Begin();
-		ClientReceive();
+		{ black_signal::FrameScope bs_scope("level_client_receive", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ClientReceive(); }
 		Device.Statistic->netClient1.End();
 	}
 	
-	ProcessGameEvents();
+	{ black_signal::FrameScope bs_scope("level_game_events", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ProcessGameEvents(); }
 #ifdef SPAWN_ANTIFREEZE
 	{
 		bool queueEmpty = false;
@@ -1105,30 +1140,30 @@ void CLevel::OnFrame()
 		}
 		if (!queueEmpty)
 		{
-			SortSpawnEventsQueue();
-			ProcessSpawnEvents();
+			{ black_signal::FrameScope bs_scope("level_spawn_sort", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); SortSpawnEventsQueue(); }
+			{ black_signal::FrameScope bs_scope("level_spawn_events", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ProcessSpawnEvents(); }
 		}
 	}
 #endif
 
 	if (m_bNeed_CrPr)
-		make_NetCorrectionPrediction();
+		{ black_signal::FrameScope bs_scope("level_net_prediction", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); make_NetCorrectionPrediction(); }
 	if (!g_dedicated_server)
 	{
 		// the map update may run on the parallel thread so removals are reported to script from here
-		MapManager().FlushRemovedNotify();
+		{ black_signal::FrameScope bs_scope("level_map_flush", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); MapManager().FlushRemovedNotify(); }
 
 		if (g_mt_config.test(mtMap))
 			Device.seqParallel.push_back(xr_make_delegate(m_map_manager, &CMapManager::Update));
 		else
-			MapManager().Update();
+			{ black_signal::FrameScope bs_scope("level_map_update", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); MapManager().Update(); }
 
         if (!mt_TaskManager && Device.dwPrecacheFrame == 0)
-            GameTaskManager().UpdateTasks();
+            { black_signal::FrameScope bs_scope("level_task_update", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); GameTaskManager().UpdateTasks(); }
 	}
 
 	// Inherited update
-	inherited::OnFrame();
+	{ black_signal::FrameScope bs_scope("level_inherited", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); inherited::OnFrame(); }
 #if XRCORE_PROFILER == PROFILER_OPTICK
 	PROF_TAG("stalker UpdateCL", g_prof_stalker_updates.exchange(0));
 	PROF_TAG("binder updates", g_prof_binder_updates.exchange(0));
@@ -1223,15 +1258,15 @@ void CLevel::OnFrame()
 	if (!mt_ph_commander)
 	{
 		PROF_EVENT("m_ph_commander", PROF_CAT(Script));
-		ai().script_engine().script_process(ScriptEngine::eScriptProcessorLevel)->update();
+		{ black_signal::FrameScope bs_scope("level_script_process", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ai().script_engine().script_process(ScriptEngine::eScriptProcessorLevel)->update(); }
 
 		{
 			PROF_EVENT("ph_commander", PROF_CAT(Physics));
-			m_ph_commander->update();
+			{ black_signal::FrameScope bs_scope("level_ph_commander", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); m_ph_commander->update(); }
 		}
 		{
 			PROF_EVENT("ph_commander_scripts", PROF_CAT(Script));
-			m_ph_commander_scripts->update();
+			{ black_signal::FrameScope bs_scope("level_ph_scripts", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); m_ph_commander_scripts->update(); }
 		}
 	}
 
@@ -1244,7 +1279,7 @@ void CLevel::OnFrame()
 				m_level_sound_manager, &CLevelSoundManager::Update));
 		}
 		else
-			m_level_sound_manager->Update();
+			{ black_signal::FrameScope bs_scope("level_sounds", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); m_level_sound_manager->Update(); }
 	}
 
 	// defer LUA-GC-STEP
@@ -1253,7 +1288,7 @@ void CLevel::OnFrame()
 		if (g_mt_config.test(mtLUA_GC))
 			Device.seqParallel.push_back(xr_make_delegate(this, &CLevel::script_gc));
 		else
-			script_gc();
+			{ black_signal::FrameScope bs_scope("level_script_gc_inline", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); script_gc(); }
 	}
 	if (pStatGraphR)
 	{
@@ -1283,6 +1318,8 @@ extern BOOL psLua_ParallelGC_debug;
 
 void CLevel::script_gc()
 {
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::FrameScope bs_gc("level_script_gc_worker_or_inline", bs_detail, Device.dwFrame, Device.dwPrecacheFrame);
 	PROF_TAG("lua KB", lua_gc(ai().script_engine().lua(), LUA_GCCOUNT, 0));
 	if (mt_ph_commander)
 	{

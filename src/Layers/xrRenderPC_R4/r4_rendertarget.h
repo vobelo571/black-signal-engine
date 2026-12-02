@@ -3,6 +3,7 @@
 #include "../xrRender/ColorMapManager.h"
 #include "../xrRender/light_db.h"
 class light;
+struct BlackSignalAO;
 
 //#define DU_SPHERE_NUMVERTEX 92
 //#define DU_SPHERE_NUMFACES	180
@@ -14,6 +15,7 @@ class light;
 class CRenderTarget : public IRender_Target
 {
 private:
+    BlackSignalAO* bs_ao_compute = nullptr;
 	u32 dwWidth;
 	u32 dwHeight;
 	u32 dwAccumulatorClearMark;

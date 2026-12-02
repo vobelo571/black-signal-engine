@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "black_signal_profile.h"
+#include "black_signal_frame_profile.h"
+#include <typeinfo>
 #include "../xrCDB/frustum.h"
 #include "xr_ioconsole.h"
 #include "xr_input.h"
@@ -431,11 +433,18 @@ void CRenderDevice::on_idle()
 	// The perf hub raises the gate in seqFrame, so it holds from FrameMove to the next
 	const u32 bs_precache_remaining = dwPrecacheFrame;
 	const bool bs_trace_precache = bs_precache_remaining && black_signal::profile_enabled();
-	const auto bs_move_begin = bs_trace_precache ? black_signal::profile_time_us() : 0;
+    const bool bs_trace_main = black_signal::frame_profile_enabled();
+    const bool bs_trace_any = bs_trace_precache || bs_trace_main;
+    static std::uint64_t bs_previous_move = 0;
+    static u32 bs_previous_frame = 0;
+    const bool bs_active = bs_trace_main && !bs_precache_remaining && g_bLoaded && g_pGameLevel && b_is_Active && !Paused() && !IsMainMenuActive();
+	const auto bs_move_begin = bs_trace_any ? black_signal::profile_time_us() : 0;
+    const auto bs_interval = bs_active && bs_previous_move && dwFrame == bs_previous_frame + 1 ? bs_move_begin - bs_previous_move : 0;
+    if (bs_trace_main) { bs_previous_move = bs_active ? bs_move_begin : 0; bs_previous_frame = dwFrame; }
 	if (frame_record_on)
 		frame_record.start = CPU::QPC();
 	FrameMove();
-	const auto bs_move_end = bs_trace_precache ? black_signal::profile_time_us() : 0;
+	const auto bs_move_end = bs_trace_any ? black_signal::profile_time_us() : 0;
 	const bool record = frame_record_on;
 
     if (g_pGamePersistent != nullptr)
@@ -562,7 +571,8 @@ void CRenderDevice::on_idle()
 #endif // ECO_RENDER END
 	if (record)
 		frame_record.cap[1] = CPU::QPC();
-	const auto bs_draw_begin = bs_trace_precache ? black_signal::profile_time_us() : 0;
+	const auto bs_draw_begin = bs_trace_any ? black_signal::profile_time_us() : 0;
+    bool bs_rendered = false;
 
 #ifndef DEDICATED_SERVER
 	Statistic->RenderTOTAL_Real.FrameStart();
@@ -582,13 +592,14 @@ void CRenderDevice::on_idle()
 		}
 
 		End();
+        bs_rendered = true; // Begin succeeded and End returned; not proof of GPU presentation.
 	}
 	Statistic->RenderTOTAL_Real.End();
 	Statistic->RenderTOTAL_Real.FrameEnd();
 	Statistic->RenderTOTAL.accum = Statistic->RenderTOTAL_Real.accum;
 #endif 
 	Device.isRendering = false;
-	const auto bs_draw_end = bs_trace_precache ? black_signal::profile_time_us() : 0;
+	const auto bs_draw_end = bs_trace_any ? black_signal::profile_time_us() : 0;
 
 	if (record)
 		frame_record.join[0] = CPU::QPC();
@@ -596,9 +607,22 @@ void CRenderDevice::on_idle()
 		PROF_EVENT("secondary_tasks.wait", PROF_CAT(Wait));
 		secondary_tasks.wait();
 	}
+    const auto bs_measured_join_end = bs_trace_any ? black_signal::profile_time_us() : 0;
+    if (bs_trace_main)
+    {
+        const auto bs_end = bs_measured_join_end;
+        Msg("BS_MAIN_FRAME v=1 frame=%u precache=%u active=%u rendered=%u interval_us=%llu begin_us=%llu move_us=%llu setup_us=%llu draw_end_us=%llu join_us=%llu total_us=%llu",
+            dwFrame, bs_precache_remaining, static_cast<unsigned>(bs_active), static_cast<unsigned>(bs_rendered),
+            static_cast<unsigned long long>(bs_interval), static_cast<unsigned long long>(bs_move_begin),
+            static_cast<unsigned long long>(bs_move_end - bs_move_begin),
+            static_cast<unsigned long long>(bs_draw_begin - bs_move_end),
+            static_cast<unsigned long long>(bs_draw_end - bs_draw_begin),
+            static_cast<unsigned long long>(bs_end - bs_draw_end),
+            static_cast<unsigned long long>(bs_end - bs_move_begin));
+    }
 	if (bs_trace_precache)
 	{
-		const auto bs_join_end = black_signal::profile_time_us();
+		const auto bs_join_end = bs_measured_join_end;
 		// CPU wall intervals, including driver waits; these are not GPU timestamps.
 		Msg("BS_PRECACHE_FRAME v=1 remaining=%u move_us=%llu setup_us=%llu draw_end_us=%llu join_us=%llu total_us=%llu",
 			bs_precache_remaining,
@@ -731,9 +755,29 @@ void CRenderDevice::Run()
 u32 app_inactive_time = 0;
 u32 app_inactive_time_start = 0;
 
+// Preserve CRegistrator::Process semantics, including capture and mutation handling.
+// Copy RTTI name BEFORE invoking a callback: a callback can destroy its own object.
+static void __fastcall bs_profile_rp_frame(void* object)
+{
+    char name[160] = "seqFrame_";
+    const char* type = typeid(*static_cast<pureFrame*>(object)).name();
+    size_t i = std::strlen(name);
+    while (*type && i + 1 < sizeof(name))
+    {
+        const char c = *type++;
+        name[i++] = ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9') || c == '_') ? c : '_';
+    }
+    name[i] = 0;
+    black_signal::FrameScope scope(name, true, Device.dwFrame, Device.dwPrecacheFrame);
+    rp_Frame(object);
+}
+
 void CRenderDevice::FrameMove()
 {
 	PROF_EVENT("Render: Frame Move", PROF_CAT(Rendering));
+    const bool bs_detail = black_signal::frame_profile_detail(dwFrame + 1, dwPrecacheFrame);
+    black_signal::FrameScope bs_frame_move("frame_move", bs_detail, dwFrame + 1, dwPrecacheFrame);
 
 	if (InterlockedExchange(&g_monitor_list_dirty, 0))
 		refresh_vid_monitor_list();
@@ -783,10 +827,16 @@ void CRenderDevice::FrameMove()
 	// Frame move
 	Statistic->EngineTOTAL.Begin();
 
-	ShaderBus::frame_latch();
+    {
+        black_signal::FrameScope bs_latch("shader_bus_latch", bs_detail, dwFrame, dwPrecacheFrame);
+        ShaderBus::frame_latch();
+    }
 	
 	START_PROFILE("Process seqFrame", PROF_CAT(GameLogic));
-	Device.seqFrame.Process(rp_Frame);
+    {
+        black_signal::FrameScope bs_seq("seqFrame", bs_detail, dwFrame, dwPrecacheFrame);
+        Device.seqFrame.Process(bs_detail ? bs_profile_rp_frame : rp_Frame);
+    }
 	STOP_PROFILE;
 	
 	g_bLoaded = TRUE;

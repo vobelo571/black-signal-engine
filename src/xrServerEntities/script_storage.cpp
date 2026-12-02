@@ -17,6 +17,8 @@
 #include <regex>
 #include "black_signal_script_cache_api.h"
 #include "black_signal_unlocalize_regex.h"
+#include "black_signal_xml_cache.h"
+#include "black_signal_xml_cache_lua.h"
 #include <atomic>
 #include "../xrEngine/black_signal_profile.h"
 
@@ -1025,8 +1027,27 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 
 	strconcat(sizeof(l_caLuaFileName), l_caLuaFileName, "@", caScriptName);
 
+	// Verify the effective source before appending our opt-in module-local adapter.
+	// The normal namespace prelude and full-source bytecode cache key include it.
+	const auto xmlCacheSource = black_signal::xml_cache_source(Core.Params, caNameSpaceName,
+		static_cast<LPCSTR>(l_tpFileReader->pointer()), (size_t)l_tpFileReader->length(), unlocalPerformed);
+	xr_string xmlCacheScript;
+	if (xmlCacheSource == black_signal::XmlCacheSource::accepted)
+	{
+		xmlCacheScript.assign(static_cast<LPCSTR>(l_tpFileReader->pointer()), (size_t)l_tpFileReader->length());
+		xmlCacheScript.append(black_signal::xml_cache_suffix);
+	}
+	else if (xmlCacheSource != black_signal::XmlCacheSource::inactive)
+	{
+		Msg("[BlackSignal] xml-cache skipped reason=%s",
+			xmlCacheSource == black_signal::XmlCacheSource::unlocalized ? "unlocalized-source" :
+			xmlCacheSource == black_signal::XmlCacheSource::crypto_failure ? "sha256-unavailable" : "unknown-source");
+	}
+
 	bool bufferLoaded = false;
-	if (unlocalPerformed) {
+	if (xmlCacheSource == black_signal::XmlCacheSource::accepted) {
+		bufferLoaded = load_buffer(lua(), xmlCacheScript.data(), xmlCacheScript.size(), l_caLuaFileName, caNameSpaceName);
+	} else if (unlocalPerformed) {
 		bufferLoaded = load_buffer(lua(), scriptContents, scriptLength, l_caLuaFileName, caNameSpaceName);
 	} else {
 		l_tpFileReader->rewind();
@@ -1060,6 +1081,8 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 	// because that's the first and the only call of the main chunk - there is no point to compile it
 	//	luaJIT_setmode	(lua(),0,LUAJIT_MODE_ENGINE|LUAJIT_MODE_OFF);						// Oles
 	int l_iErrorCode = lua_pcall(lua(), 0, 0, (-1 == errFuncId) ? 0 : errFuncId); // new_Andy
+	if (!l_iErrorCode && xmlCacheSource == black_signal::XmlCacheSource::accepted)
+		Msg("[BlackSignal] xml-cache enabled source=sha256-known entries_per_object=4096");
 	//	luaJIT_setmode	(lua(),0,LUAJIT_MODE_ENGINE|LUAJIT_MODE_ON);						// Oles
 
 #ifdef USE_DEBUGGER

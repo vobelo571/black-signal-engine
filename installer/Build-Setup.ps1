@@ -3,7 +3,7 @@
     [string]$OutputExe
 )
 $ErrorActionPreference='Stop'
-if(-not $OutputExe){$OutputExe=Join-Path $PSScriptRoot 'build/BlackSignal-Setup-0.4.exe'}
+if(-not $OutputExe){$OutputExe=Join-Path $PSScriptRoot 'build/BlackSignal-Setup-0.5.exe'}
 $csc=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 if(-not (Test-Path -LiteralPath $csc -PathType Leaf)){throw 'Installed .NET Framework 4.x csc.exe was not found. No downloads are attempted.'}
 $payload=(Resolve-Path -LiteralPath $PayloadZip).Path
@@ -20,7 +20,7 @@ $manifest=Join-Path $buildDir 'Setup.manifest'
 $manifestText=@'
 <?xml version="1.0" encoding="utf-8"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="0.4.0.0" name="BlackSignal.Setup"/>
+  <assemblyIdentity version="0.5.0.0" name="BlackSignal.Setup"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"><application><supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/></application></compatibility>
 </assembly>

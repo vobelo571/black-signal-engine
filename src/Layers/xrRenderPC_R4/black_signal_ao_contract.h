@@ -1,0 +1,61 @@
+#pragma once
+
+// Conservative shader-byte contract for the optional AO compute experiment.
+// Paths are relative to $game_shaders$; includes resolve r3/ first, then root.
+// Includes all literal conditional dependencies of ssfx_ao_blur.ps and
+// stub_screen_space.vs. A mismatch must retain the original pixel passes.
+// Only file names and SHA-256 digests are recorded; no external shader code.
+struct BlackSignalAOContractEntry { const char* path; const char* sha256; };
+static const BlackSignalAOContractEntry black_signal_ao_contract[] =
+{
+    {"r3/anomaly_shaders.h", "c831f802586646308b0a5297e73460c3e57960751f7c9f3cf85e60d97f490a81"},
+    {"r3/check_screenspace.h", "2425921cfad5f3b7c0c5676fd2b81d699368f25017939126c292a35be6ee45d5"},
+    {"r3/check_screenspace_AO.h", "d039b458c49bb3305f6757e3dc1ef369bfb1c8dbcfed1fc89a4e1028679ab257"},
+    {"r3/check_screenspace_BLOOM.h", "caa0f4aaa2a9f22dc97dff370f07fb5ef3305506c8fdbef9026f5d9f506fd3a9"},
+    {"r3/check_screenspace_DEBAND.h", "30ad42ccdae301a7c63fd5eba0b650b4a7dd99d9fa2590d1aab1fa225ecf4787"},
+    {"r3/check_screenspace_ES.h", "31fdd9d48693a1c95b951575412fddd2c40f37aa8dd309f3c358732f9f19992e"},
+    {"r3/check_screenspace_FLORA.h", "916891bdaf97750ad5b7e58034593ed3de830b94244459a28fc1fa7d5e9c406f"},
+    {"r3/check_screenspace_FOG.h", "143c833a50f58276e8d9b66973cc81d7e83b1623e97e499398e19943b69c0dfb"},
+    {"r3/check_screenspace_IL.h", "9c43dad5e7f568a8fb96844401a33f57bae62f225c60fed32d630fe1afd1c71a"},
+    {"r3/check_screenspace_INTER_GRASS.h", "36a9f515047681d4ec3a9e8ff8693470100b089f0c12fd893ad2fe3b5b6d9493"},
+    {"r3/check_screenspace_LUT.h", "4fa0c8c88bfbe9a06363730607a3bd6758a7343afd5c841eb3f8fd0b7d21c417"},
+    {"r3/check_screenspace_NEWGLOSS.h", "01d840ba8e7ccb0b2ef92265a59c28c4f2322ff8a4d365d316ff6955047d6256"},
+    {"r3/check_screenspace_NVG.h", "c34fae4025d9bbcb58b5c1220a11fbc09cc0eb34c448dcdf13e1e5447a74d80b"},
+    {"r3/check_screenspace_PUDDLES.h", "967847b6a3078df2f73a3359afc1e108c7567e103f8aae732ce95274678f91bd"},
+    {"r3/check_screenspace_RAINDROPS.h", "716038fd7fa408106cd6d97c914b35ab59e452c572a4cc6fe8164de5307b730a"},
+    {"r3/check_screenspace_SHADOWS.h", "cde948288520c4c1f16680d740445b4686f7530a5af8b6164deb82c73e4d3090"},
+    {"r3/check_screenspace_SSR.h", "26859d44ba15c759fba9eacb67ebf9cc8a5f2f0a5e50743925fa845232be8744"},
+    {"r3/check_screenspace_SSS.h", "09d8289bf6028d4a6228193496306c179d8e0267dbb69ea25aa4ae3f981f742b"},
+    {"r3/check_screenspace_TAA.h", "071891787a152659cf4f9647f740c4d5e8651e9c3356236bf271222fcc9955be"},
+    {"r3/check_screenspace_WIND.h", "f6077f63b36e2777927595014660153d3e7c018ceda4488057eae2d84e0d3cee"},
+    {"r3/common.h", "0f64d764e3c84639bf82e2698940f5e6152e81661017dcfe67e7c2b5f4773215"},
+    {"r3/common_brdf.h", "f0d216325847ece5815ad6bf05629f96f0d8d0e64f28ef753a57635cc227883f"},
+    {"r3/common_cbuffers.h", "0250592f68b89e97f3aada3969b7f1733e58cac2f417affd65f7af4c48c5f5de"},
+    {"r3/common_defines.h", "8a9a82c9a4ee299d369aeab150428c4128cac51b1bfb9f5aac02bdaa56750141"},
+    {"r3/common_functions.h", "27168b66086ae8d34321d89236d3142d150f7a86eb928a7dd5d5c2ebd494c80f"},
+    {"r3/common_iostructs.h", "842dd73b374d6c26c273e08d910de07e4418ae8ad5fe3cce12b2d40bb5428aed"},
+    {"r3/common_policies.h", "b0fee443e6d9ff135c30befc84732379dc2702f674d79c7835010596a70b062a"},
+    {"r3/common_samplers.h", "3862d0d39cae680136a62e7ad3bd5821fa2776b74f53fd673a7791f159759ec0"},
+    {"r3/gbuffer_stage.h", "76717843053144cdcfaf8f84db7add757110f712733911a5b9a42588be319b93"},
+    {"r3/hmodel.h", "418272fd68b0d4233e08e66512a67781da289bafe8f5026d308ba6c342cb21bb"},
+    {"r3/lmodel.h", "1c463d3982ca5edf99b7840f5264af035e1d3038e33f9c269b51f94587d1f975"},
+    {"r3/pbr_brdf_blinn.h", "77795b84786967a2aa190ef4edd21d1f179cedfb079ae33eb766c1eccc736c1d"},
+    {"r3/pbr_brdf_character.h", "aac7a4b921cba2c0c39c259718635dc17448eb52a67c3c1dcf6850087b4a2363"},
+    {"r3/pbr_brdf_flora.h", "fe2b605bb4e7362e0c5f85c5b3c896f2d8b956a589b1e7aa0f4802ad7a368ea8"},
+    {"r3/pbr_brdf_ggx.h", "abcb8be2b1fc078012c64128e95264f838879237d147d69699324a1c8217e293"},
+    {"r3/pbr_brdf_hud.h", "f1d4778dc61e14613b7e483674205848e63dbf20de68810e6136d8fb81bb3558"},
+    {"r3/pbr_brdf_terrain.h", "d4c7c85abaee00edbda5666fff6c661224f0c9d1832b769f577a69f3a228d7c1"},
+    {"r3/pbr_cubemap_check.h", "bd160e73b00ad0395862d639be94f14bfe6d9ec7b7f089b0dfc01e053c0f8def"},
+    {"r3/pbr_settings.h", "c267341a350dfb427d6145bbf8c7ea892c7a2b0a83565cdcabffcd262bf7509d"},
+    {"r3/screenspace_common.h", "31e10c51558969524c6d18aaa00db1b6c690764d00b72c738f6aeeaea3e78541"},
+    {"r3/screenspace_common_noise.h", "5f1a94a628b22e7838535f7960faa3a5952a19079c6a32157170d5c9e4a2e61d"},
+    {"r3/screenspace_common_ripples.h", "8c98d6358515c19d0d52fc2cef78e32559cb0f72286a86162433c6dc86552ae9"},
+    {"r3/screenspace_mvectors.h", "ffeb01974de67eec5eeef5b1000dbe1c147dd4a4830f256a51c4a774be6e6115"},
+    {"r3/settings_screenspace_AO.h", "3dab5dfb5fc5326800b928edb6b24c2487c21bdbc4267ada8acbbd78ece9eaa9"},
+    {"r3/settings_screenspace_FLORA.h", "850af6fd3555f9ac1002e1cf54d3de8d2fb502e1dfa6b3fdb4e475bec31cfb48"},
+    {"r3/shared/common.h", "02f41ef69e7ccd11ffefd5043bc9203faf6c3930c9eef0dabf5c213a750a8e62"},
+    {"r3/srgb.h", "55a807c5069a9c853c8cac0bfe5eb25fbeeaab28678eece9ad7a384d7acbfb93"},
+    {"r3/ssfx_ao_blur.ps", "029dbdd456b66c3f2f420411848823763e1e8cbe5d6b395c7a441676fe28a463"},
+    {"r3/stub_screen_space.vs", "52aa5acf1b3f3a630b2ebb44640e2f58ddfd71be80388e6b46a8deb830d63b15"},
+    {"r3/tonemap_srgb.h", "7eb33c50ff2c498be7c0fbbbc519c194f338b9393b72862b935735e235dc03e8"},
+};

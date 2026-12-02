@@ -1,0 +1,62 @@
+Black Signal opt-in DXML element cache
+====================================
+
+Switch: -bs_xml_cache (default off).
+No additional mod file, profile change, save change, XML replacement, or disk
+cache is required. This is parsed XML element memoization, not final XML caching.
+All ordinary DXML callbacks still execute.
+
+Compatibility gate
+------------------
+Only namespace dxml_core and exact effective source SHA256
+B4EC9A0ECD82E02E3540D54A7C0B316BD34D83811EC1F9003C208A6D975A221B
+are supported. Source is the file selected by the normal engine/VFS reader.
+Unknown source, performed unlocalization, or unavailable SHA256 leaves source
+unchanged. Windows CryptoAPI CALG_SHA_256 is used, not the legacy xr_sha256
+wrapper (which actually produces a 20-byte SHA digest).
+
+The engine appends authored Lua to its in-memory source before the ordinary
+load_buffer namespace prelude and compilation. Original bytes are preserved
+as a prefix. The suffix wraps module-local xml_object, covering ordinary and
+nested parseXMLString objects. Module environments remain separate. The
+optional compiled-script cache compares the full transformed source and chunk
+name; original and transformed chunks cannot be mistaken for each other.
+
+Log: xml-cache enabled source=sha256-known entries_per_object=4096 appears
+only after successful execution of the transformed module. Skips report
+unlocalized-source, unknown-source, or sha256-unavailable.
+
+Memo contract
+-------------
+Each object has a private weak-node-key table of at most 4096 entries, clearing
+on capacity. This is a count cap, not a byte memory cap. Each entry holds the
+raw node string and a private parsed name/attribute record, not another node.
+Changed raw strings invalidate entries. Every call returns fresh result and
+attribute tables. Replacing getElement is respected; changed isElement/helper
+function pointers bypass memoization. Nodes with metatables and unexpected
+parsed record shapes are not cached. Arbitrary custom functions with hidden
+side effects are outside the verified known-source contract.
+
+Authorship / verification
+------------------------
+The memoization kernel is authored Black Signal code. The original DXML source
+is neither bundled into the native adapter nor rewritten on disk. Full original
+source extracts used for offline tests remain in local bench/prototypes/dxml.
+black_signal_xml_cache_lua.h embeds the authored kernel plus module-local
+installation; no private paths or QA plan readers are compiled into the engine.
+
+Tests: tests/black_signal/xml_cache_gate_test.cpp (Windows, CryptoAPI) covers
+exact hash, source mutation/truncation, namespace, switch, unlocalization and
+original/transformed bytecode-cache source discrimination.
+bench/prototypes/dxml/native_test.lua uses genuine LuaJIT2.0.4 and full known
+DXML source with the engine's old namespace prelude; verifies namespace
+isolation, nested constructors, fresh mutable results, callbacks, identical XML.
+Other prototype tests cover real captured XML query identity/order, malformed
+attribute strings, Unicode, mutation, capacity rollover, and override guards.
+
+Offline repeated-query workloads showed a large reduction, but they are not
+transition or FPS measurements. The earlier QA callback adapter reduced the
+observed tutorial callback duration in a single preflight; native constructor
+integration requires its own same-binary game A/B validation before any claim.
+Disable the earlier QA modxml_000 adapter during native validation: using both
+would create separate nested wrappers and invalidate timing provenance.

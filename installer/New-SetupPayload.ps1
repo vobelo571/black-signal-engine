@@ -2,9 +2,13 @@
     [Parameter(Mandatory=$true)][string]$EngineExe,
     [Parameter(Mandatory=$true)][string]$OutputZip,
     [string]$SdkDir,
-    [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')][string]$Version='0.4-dev'
+    [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')][string]$Version='0.5.0-preview.1',
+    [ValidatePattern('^v[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')][string]$SourceTag,
+    [string]$ValidationReport
 )
 $ErrorActionPreference='Stop'
+if(-not $SourceTag){$SourceTag='v'+$Version}
+if($SourceTag -cne ('v'+$Version)){throw 'SourceTag must match v<Version>'}
 if(-not $SdkDir){$SdkDir=Join-Path $PSScriptRoot '../sdk/binaries'}
 Set-StrictMode -Version Latest
 
@@ -44,7 +48,7 @@ $notices=Join-Path $PSScriptRoot 'third-party-notices'
 Require-File $license
 $icon=Join-Path $PSScriptRoot 'branding/BlackSignal.ico'
 Require-File $icon
-foreach($name in @('Install-Engine.ps1','Launch-Engine.ps1')){Require-File (Join-Path $PSScriptRoot $name)}
+foreach($name in @('Install-Engine.ps1','Launch-Engine.ps1','Update-Engine.ps1')){Require-File (Join-Path $PSScriptRoot $name)}
 Assert-NoReparse $notices
 if(-not(Test-Path -LiteralPath $notices -PathType Container)){throw 'Installer third-party-notices directory missing'}
 $noticeItems=@(Get-ChildItem -LiteralPath $notices -Recurse -Force)
@@ -66,7 +70,41 @@ foreach($entry in $dependencies.GetEnumerator()) {
     Require-File $path
     if((Hash $path) -ne $entry.Value){throw "SDK dependency does not match the reviewed build: $($entry.Key)"}
 }
+function Read-ReleaseValidation([string]$Path,[string]$ExpectedEngineHash) {
+    Require-File $Path
+    $r=Get-Content -LiteralPath $Path -Raw -Encoding UTF8|ConvertFrom-Json
+    if($r.schema -cne 'black-signal-native-ab-v1' -or $r.status -cne 'PASS' -or $r.native_optimizations_validated -ne $true -or $r.valid_pairs -lt 3 -or $r.valid_pairs -ne $r.pairs -or $r.candidate_exe_sha256 -ine $ExpectedEngineHash -or $r.exe_sha256 -ine $ExpectedEngineHash){throw 'Validation report does not approve this exact binary and at least three native pairs'}
+    if(@($r.paired).Count -ne $r.valid_pairs -or @($r.runs).Count -ne (2*$r.valid_pairs) -or @($r.paired|Group-Object pair|Where-Object Count -ne 1).Count){throw 'Validation pair/run counts are inconsistent'}
+    $required=@('-bs_ao_compute','-bs_xml_cache')
+    $control=@($r.control_flags|Sort-Object -Unique);$treatment=@($r.treatment_flags|Sort-Object -Unique)
+    foreach($flag in @($control)+@($treatment)){if($flag -notmatch '^-[a-z0-9_]+$'){throw 'Invalid validation flags'}}
+    foreach($flag in $required){if($flag -in $control -or $flag -notin $treatment){throw 'Validation optimization flags mismatch'}}
+    if((@($treatment|Where-Object {$_ -notin $required}) -join '|') -cne ($control -join '|') -or '-bs_ao_compare' -in $treatment -or '-bs_script_cache' -in $treatment){throw 'Validation includes different/confounding launch flags'}
+    foreach($field in @('xml_enabled_all_treatment','ao_enabled_all_treatment','neither_requested_in_control','no_fallbacks','same_binary_settings_seed_qa_overlay')){if($r.native_evidence.$field -ne $true){throw 'Native validation evidence is incomplete'}}
+    if($r.metric -cne 'rendered_engine_cadence_NOT_display_FPS' -or @($r.aggregate).Count -ne 3){throw 'Unexpected validation metric/windows'}
+    $aggregate=@()
+    foreach($step in 0..2){
+        $items=@($r.aggregate|Where-Object step -eq $step)
+        if($items.Count -ne 1){throw 'Missing or duplicate validation step'}
+        $row=[ordered]@{step=$step}
+        foreach($variant in @('baseline','candidate')){
+            $metrics=[ordered]@{}
+            foreach($key in @('median_run_mean_frame_ms','median_run_median_frame_ms','median_run_p99_frame_ms','median_request_to_ready_ms')){
+                $value=$items[0].$variant.$key
+                if($key -eq 'median_request_to_ready_ms' -and $step -eq 0){$metrics[$key]=$null;continue}
+                if($null -eq $value -or $value -is [string] -or [double]::IsNaN([double]$value) -or [double]::IsInfinity([double]$value) -or [double]$value -le 0){throw 'Invalid validation timing'}
+                $metrics[$key]=[double]$value
+            }
+            $row[$variant]=$metrics
+        }
+        $aggregate+=$row
+    }
+    # Whitelist public fields; never package arbitrary paths, log text or user metadata.
+    return [ordered]@{schema='black-signal-release-validation-v1';source_schema=$r.schema;source_report_sha256=(Hash $Path);status='PASS';candidate_exe_sha256=$ExpectedEngineHash;valid_pairs=[int]$r.valid_pairs;control_flags=$control;treatment_flags=$treatment;metric=$r.metric;aggregate=$aggregate;limitations=@('Same binary, paired scripted route; not a universal performance guarantee.','Rendered engine cadence is not GPU Present/display FPS.','XML and AO optimizations were tested together; their effects are not separated.','Live AI and shader-cache state can affect timings.')}
+}
 $engineHash=Hash $exe
+$validation=$null
+if($ValidationReport){$validation=Read-ReleaseValidation $ValidationReport $engineHash}
 $upstream='707ca7680f38ef7aba11b311946ccd39de1f797a'
 $stage=Join-Path $outputParent ('.black-signal-payload-'+[guid]::NewGuid().ToString('N'))
 if(Test-Path -LiteralPath $stage){throw 'Unexpected staging collision'}
@@ -82,7 +120,7 @@ foreach($entry in $dependencies.GetEnumerator()) {
     Copy-Item -LiteralPath (Join-Path $sdk $entry.Key) -Destination $target
     if((Hash $target) -ne $entry.Value){throw 'Dependency changed while copying'}
 }
-foreach($name in @('Install-Engine.ps1','Launch-Engine.ps1')){Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination (Join-Path $stage $name)}
+foreach($name in @('Install-Engine.ps1','Launch-Engine.ps1','Update-Engine.ps1')){Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination (Join-Path $stage $name)}
 Copy-Item -LiteralPath $license -Destination (Join-Path $stage 'License.txt')
 Copy-Item -LiteralPath $icon -Destination (Join-Path $stage 'BlackSignal.ico')
 foreach($item in $noticeItems | Where-Object {-not $_.PSIsContainer}) {
@@ -100,16 +138,28 @@ $manifest=[ordered]@{
     external_files=@([ordered]@{name='discord_game_sdk.dll';sha256='FCF6A965FA6E85D816FD0D128619DD62F0FD11B0F2F2169A8C861EF60F336E67';bytes=3876152;source='game_bin'})
 }
 $build=[ordered]@{
-    project='Black Signal Engine';version=$Version;installer_release='0.4.0-preview.1'
+    project='Black Signal Engine';version=$Version;installer_release=$Version;native_banner_version='0.4-dev'
     upstream='https://github.com/themrdemonized/xray-monolith';upstream_commit=$upstream
-    source_repository='https://github.com/vobelo571/black-signal-engine';source_tag='v0.4.0-preview.1'
+    source_repository='https://github.com/vobelo571/black-signal-engine';source_tag=$SourceTag;source_tag_url=('https://github.com/vobelo571/black-signal-engine/tree/'+$SourceTag)
     configuration='DX11-AVX|x64';toolset='v145';binary_sha256=$engineHash
     experimental=$true;full_transition_speedup_demonstrated=$false;fps_gain_demonstrated=$false
     provenance_note='Caller-supplied prebuilt executable; packager computes its hash and does not attest its source provenance.'
 }
+if($validation){
+    $manifest.native_ab_validated=$true
+    $manifest.default_launch_flags=@('-bs_xml_cache','-bs_ao_compute')
+    $validationText=($validation|ConvertTo-Json -Depth 10)+"`n"
+    Write-Utf8 (Join-Path $stage 'VALIDATION.json') $validationText
+    $manifest.validation_report='VALIDATION.json'
+    $manifest.validation_report_sha256=Hash (Join-Path $stage 'VALIDATION.json')
+    $build.validation_report='VALIDATION.json'
+    $build.validation_report_sha256=Hash (Join-Path $stage 'VALIDATION.json')
+    $build.validated_pairs=$validation.valid_pairs
+    $build.validation_source_report_sha256=$validation.source_report_sha256
+}
 Write-Utf8 (Join-Path $stage 'package.json') (($manifest | ConvertTo-Json -Depth 8)+"`n")
 Write-Utf8 (Join-Path $stage 'BUILD.json') (($build | ConvertTo-Json -Depth 8)+"`n")
-Write-Utf8 (Join-Path $stage 'README.txt') @'
+$readme=@'
 Black Signal Engine experimental package. Requires existing Anomaly/G.A.M.M.A.
 Windows 10/11 x64, AVX CPU, DX11. The native engine installer leaves current
 foliage/shaders untouched. No game assets, saves or QA scripts are included.
@@ -120,8 +170,12 @@ Validate before applying:
 Apply explicitly with -Mode Apply. Normal engine and original saves are preserved.
 Read License.txt and third-party-notices. No commercial use under upstream license.
 OpenAL corresponding source is supplied inside third-party-notices.
-No full transition speedup or FPS gain has been demonstrated for version 0.4.
+Performance results depend on the scene and settings; display FPS is not measured by this package.
 '@
+$readme+="`r`nRelease: $Version; source tag: $SourceTag. Native measured binary banner: 0.4-dev.`r`n"
+if($validation){$readme+="Native XML cache and compatible AO compute are enabled by default after $($validation.valid_pairs) validated same-binary pairs. See VALIDATION.json for measured engine intervals and loading durations; these are not display FPS.`r`n"}
+else {$readme+="No validated native comparison report was supplied. Optimization defaults remain off.`r`n"}
+Write-Utf8 (Join-Path $stage 'README.txt') $readme
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem

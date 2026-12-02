@@ -25,6 +25,13 @@ $configured=[regex]::Match($ini,'(?m)^gamePath=@ByteArray\(([^\r\n]+)\)').Groups
 if (-not $configured -or [IO.Path]::GetFullPath($configured).TrimEnd('\') -ne $state.game_root) { throw 'MO2 now targets a different game; inspect configuration before launch' }
 if (Get-Process | Where-Object { $_.ProcessName -match '^(Anomaly|BlackSignalDX|BlackSignal_(?:baseline|candidate)|ModOrganizer$|XR_3DA$)' }) { throw 'Close existing MO2/game before standalone launch' }
 $flags='-fsltx fsgame.black-signal.ltx'
+if ($package.PSObject.Properties['default_launch_flags']) {
+    if (-not $package.PSObject.Properties['native_ab_validated'] -or $package.native_ab_validated -ne $true) { throw 'Optimized defaults require a validated release manifest' }
+    foreach($flag in @($package.default_launch_flags)) {
+        if($flag -notin @('-bs_xml_cache','-bs_ao_compute')) { throw 'Unsupported default engine flag' }
+        $flags+=' '+$flag
+    }
+}
 if ($ScriptCache) { $flags+=' -bs_script_cache' }
 if ($LoadProfile) { $flags+=' -bs_load_profile' }
 $exe=Join-Path $PSScriptRoot 'BlackSignalDX11AVX.exe'

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "black_signal_ao_compute.h"
 #include "../xrRender/resourcemanager.h"
 #include "blender_light_occq.h"
 #include "blender_light_mask.h"
@@ -1350,6 +1351,8 @@ void CRenderTarget::phase_ui_3d_icons_postprocess()
 
 CRenderTarget::~CRenderTarget()
 {
+    delete bs_ao_compute;
+    bs_ao_compute = nullptr;
 	_RELEASE(t_ss_async);
 
 	// Textures

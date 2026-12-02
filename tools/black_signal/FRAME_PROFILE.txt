@@ -1,0 +1,50 @@
+Detailed native frame diagnostics (opt-in, behavior unchanged)
+
+Add -bs_frame_profile to the executable command line. This separate switch is
+required; -bs_load_profile alone preserves the previous instrumentation scope.
+Use both switches for a diagnostic route. Verify actual BS_MAIN_FRAME and
+BS_FRAME_SCOPE log records; launcher metadata alone is not proof of activation.
+
+Every measured frame: BS_MAIN_FRAME frame/precache/active/rendered/begin_us/interval_us,
+move_us/setup_us/draw_end_us/join_us/total_us. Boundaries match prior precache
+profiling from just before FrameMove through residual worker join. interval_us
+is successive FrameMove entry time for contiguous active nonprecache frames;
+zero marks unavailable/nonactive boundary. Includes driver waits and logging
+between frames, NOT GPU timestamps or measured presentation FPS. 'active'
+means level exists, loaded, window active, unpaused and no precache, not actor
+readiness. rendered=1 means Begin succeeded and End returned, not that the
+display showed the frame. Do not mix menus, invalid zero intervals or load
+boundaries. Performance windows must additionally require rendered=1.
+
+Detailed scopes: all measured precache frames; gameplay only each60th dwFrame.
+BS_FRAME_SCOPE v1 includes captured frame/precache, current Windows thread ID,
+name, begin_us and duration_us. seqFrame callback names come from sanitized RTTI
+copied BEFORE invocation (callback can destroy itself). The original registry
+Process and rp_Frame call semantics remain; no reordered or removed callbacks.
+Scopes are INCLUSIVE: parent contains child work and instrumentation overhead.
+Parallel scheduler/GC spans can overlap; do not sum them into frame wall time.
+
+CLevel scopes cover wallmarks, bullets, client receive, game events, spawn sort,
+spawn processing, prediction, map/task operations, inherited object/HUD update,
+script process, physics commander, sound and inline/worker GC paths.
+GamePersistent includes intro callback, menu destruction, environment, weather,
+scheduler and DOF. Scheduler init/RT/deferred/finalize also cover worker paths.
+BS_SPAWN_SORT captures queue size, comparison count and M_SPAWN comparison
+operands (each invokes one actual priority parse), plus sorting CPU wall time.
+Outer level_spawn_sort additionally includes prefetch-lock wait; inner sort
+timer starts after lock acquisition. Comparator/order/locking are unchanged.
+
+python tools/black_signal/report_frames.py <xray.log> --output <new-report.json>
+Reports precache cycles, ranked inclusive scopes, sort metrics and active CPU
+cadence. Missing records fail explicitly. Scope rankings are evidence to select
+an optimization, never attribution of all callback time to Lua alone.
+
+Defaults do not enable these clocks, RTTI capture or log output. Standalone
+frame_profile_test.cpp checks exact unquoted token recognition, detail sampling,
+disabled scopes and structured output. Full native build belongs to coordinator.
+Reproduce with fixed save/settings/route/profile and frozen shader-cache policy;
+first use a diagnostic run, then repeated interleaved candidate flag-off/on A/B
+with identical build/other options. When measuring instrumented native cadence,
+enable the same diagnostics on BOTH sides and disclose their overhead. For an
+uninstrumented result use an independent permitted frame capture. Preserve
+callback order, original logs and true GPU scope/cadence distinctions.

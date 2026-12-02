@@ -1,0 +1,89 @@
+BLACK SIGNAL: OPTIONAL AO COMPUTE SOURCE REVIEW
+
+Scope
+This is an experimental, default-off native DX11 implementation of the pinned
+7x7 guide-relative AO filter. It retains four passes, RGBA8 UNORM boundaries,
+AO radius and output resolution. It does not redistribute the reference
+third-party shaders, game data, profiles, saves or captured game logs.
+
+Source review entry points
+Native files are under src/Layers/xrRenderPC_R4. Tests and editable kernel are
+under tests/black_signal/ao. This document is docs/black-signal-ao.txt.
+- black_signal_ao_compute.h: opt-in flags, SHA256 contract, resources, state
+  preservation, dispatch, one-shot comparison and fail-closed fallback.
+- black_signal_ao_kernel.h: embedded authored kernel, derived from the editable
+  bs_ao_blur.cs.hlsl. The reference mathematical contract is attributed below.
+- black_signal_ao_contract.h: relative shader filenames and SHA256 only.
+- r4_rendertarget_phase_ssao.cpp: preserve baseline branch; opt-in invocation.
+- r4_rendertarget.{h,cpp}: ownership of private backend and destruction.
+
+Flags and limits
+-bs_ao_compute enables the experiment only on a matching shader contract,
+full-resolution AO (scalar exactly 1), no MSAA, supported DX11 RGBA8 UAVs.
+-bs_ao_compare additionally runs the reference and candidate on identical
+input once after frame 300 outside precache. It logs per-channel differences;
+requires exact RGB and maximum alpha difference <=1/255. Failure disables the
+candidate for that render target. Readback stalls its single diagnostic frame,
+which must be excluded from performance results. Ordinary frames do not read
+GPU resources back. Shader pins are checked once per render-target lifetime;
+restart/reset after changing shader files. No hot-edit compatibility promised.
+
+Lifetime review
+The owning CRenderTarget deletes the backend before its ordinary RT cleanup.
+CRender::reset_begin destroys Target; reset_end constructs a new Target, so
+resolution/device-reset paths reallocate and recheck the backend. A size drift
+without Target recreation falls back instead of dispatching with stale sizes.
+Private buffers are never bound as engine PS/VS resources. Changed CS bindings
+and OM render targets are restored; query-acquired COM refs are released.
+The surface_get AddRef is balanced by a scope owner, including early returns.
+Mapped comparison resources are unmapped and released on successful and failed
+paths. Failed initialization is attempted only once, without allocation growth.
+Known bounded limitation: partial initialization or comparison failure retains
+already allocated private resources until Target destruction/reset; it does not
+immediately reclaim that allocation. No unbounded leak identified in this review.
+Device removal/recovery policy remains that of the surrounding engine.
+
+Validation evidence (scope, not an FPS guarantee)
+FXC cs_5_0 /O3 and isolated MSVC /std:c++17 /O2 /W4 /WX compilation passed.
+Hardware D3D11 reference-vs-candidate tests compared all four output passes for
+8 dimensions (1x1 through 1920x1080, including 1919x1079) and 6 synthetic depth/AO
+patterns: 192 readbacks, all observed RGBA bytes equal. These tests use an ideal
+fullscreen VS. The subsequent integrated game comparison also passed at
+1920x1080: all four channels had zero differing bytes on the tested identical
+input. The diagnostic route passed. Paired game-performance results are pending.
+A standalone 1920x1080 filter microbenchmark used 3 paired 100-iteration GPU
+query batches, with warmup and no disjoint timestamps. Median reference four-PS
+cost was 1.833581 ms; compute with two full-buffer copies was 0.637213 ms.
+This is not a game-frame/FPS result, nor a prediction for every GPU or scene.
+
+Reproducing tests without distributing external shader sources
+1. Supply your own licensed effective shader directory (containing r3/) that
+   matches all 50 hashes. Source files are neither downloaded nor bundled.
+2. Run prepare_public_tests.py --shader-root <directory> --output <NEW private
+   build directory OUTSIDE this source repository>. Inputs are read-only.
+   The script verifies pins before emitting external-source fixtures.
+3. Compile the generated test sources in an x64 MSVC developer shell using
+   /std:c++17 /EHsc /O2 /W4 /WX /DNOMINMAX and /I pointing to the renderer source
+   directory. test_gpu and test_contract link required Windows system libraries
+   through their source pragmas. compile_probe.cpp is compile-only (/c).
+4. Run test_contract.exe for path/hash rejection checks. Run test_gpu.exe for
+   synthetic readbacks, or test_gpu.exe --benchmark for GPU timing, only while
+   no game or other benchmark runs. Keep generated fixtures and raw logs private.
+
+Attribution
+Reference filter contract: Screen Space Shaders, Ascii1457, as present in the
+pinned Atmospherics shader variant. The compute tiling, native integration and
+validation harness are Black Signal additions; no authorship of the original
+filter algorithm is claimed. Preserve applicable upstream engine notices.
+https://www.moddb.com/members/ascii1457
+https://www.moddb.com/mods/stalker-anomaly/addons/screen-space-shaders
+Reference PS SHA256:
+029dbdd456b66c3f2f420411848823763e1e8cbe5d6b395c7a441676fe28a463
+
+Publication policy
+Use tests/black_signal/ao/PUBLICATION-ALLOWLIST.json as an explicit file allowlist, not a recursive
+copy of tests/black_signal/ao. Exclude reference_ps.h (external shader body),
+contract_test_sources.h (private absolute paths), extracted archives, logs,
+executables, objects, compiled shader binaries, local Build-Test.ps1 and README.
+The allowlist is a content-selection review, not a substitute for repository
+license compliance or the owner's final release validation.

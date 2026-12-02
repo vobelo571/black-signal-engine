@@ -1,4 +1,6 @@
 #include "stdafx.h"
+#include "black_signal_frame_profile.h"
+#include "black_signal_slow_profile.h"
 #include "xrSheduler.h"
 #include "xr_object.h"
 #include "IGame_Level.h"
@@ -479,6 +481,7 @@ void CSheduler::ProcessStep()
 
 void CSheduler::UpdateInit()
 {
+    black_signal::FrameScope bs_scope("scheduler_init", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame);
 	PROF_EVENT(PROF_CAT(GameLogic));
 	R_ASSERT(Device.Statistic);
 	// Initialize
@@ -488,6 +491,9 @@ void CSheduler::UpdateInit()
 
 void CSheduler::UpdateRT()
 {
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::SlowBatch bs_items("scheduler_rt_items", bs_detail);
+    black_signal::FrameScope bs_scope("scheduler_rt", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame);
 	PROF_EVENT(PROF_CAT(GameLogic));
 
 	// Realtime priority
@@ -497,6 +503,10 @@ void CSheduler::UpdateRT()
 	{
 		Item& T = ItemsRT[it];
 		R_ASSERT(T.Object);
+		// Snapshot the name before Update: do not dereference an object after callbacks.
+		shared_str bs_name;
+		if (bs_detail) bs_name = T.Object->shedule_Name();
+		black_signal::SlowScope bs_item("scheduler_rt_object", bs_detail, bs_detail ? bs_name.c_str() : nullptr, &bs_items);
 		if (!T.Object->shedule_Needed())
 		{
 			T.dwTimeOfLastExecute = dwTime;
@@ -516,6 +526,7 @@ void CSheduler::UpdateRT()
 
 void CSheduler::UpdateDeferred()
 {
+    black_signal::FrameScope bs_scope("scheduler_deferred", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame);
 	PROF_EVENT(PROF_CAT(GameLogic));
 
 	cycles_start = CPU::QPC();
@@ -529,6 +540,7 @@ void CSheduler::UpdateDeferred()
 
 void CSheduler::UpdateFinalize()
 {
+    black_signal::FrameScope bs_scope("scheduler_finalize", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame);
 	PROF_EVENT(PROF_CAT(GameLogic));
 
 	clamp(psShedulerTarget, 3.f, 66.f);
@@ -542,6 +554,7 @@ void CSheduler::UpdateFinalize()
 
 void CSheduler::Update()
 {
+    black_signal::FrameScope bs_scope("scheduler_total", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame);
 	PROF_EVENT(PROF_CAT(GameLogic));
 
 	UpdateInit();

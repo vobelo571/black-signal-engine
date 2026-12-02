@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "purpose": "Public AO source allowlist; paths relative to repository root. No external shader bodies or user installation paths.",
+  "files": [
+    {
+      "path": "src/Layers/xrRenderPC_R4/r4_rendertarget.h",
+      "sha256": "020bc50dad9dd1a195012d38396d373f8e2a877cee2651b9df1bfbe49990c2ff"
+    },
+    {
+      "path": "src/Layers/xrRenderPC_R4/r4_rendertarget.cpp",
+      "sha256": "76e9888084c76304d82a40da3dcfbb1596b86ff8aed38d0245d33627b54bc554"
+    },
+    {
+      "path": "src/Layers/xrRenderPC_R4/r4_rendertarget_phase_ssao.cpp",
+      "sha256": "eb5a44deb2e9224f1b87fb34bedfbb4886ac054cce87f762eb666feb26461033"
+    },
+    {
+      "path": "src/Layers/xrRenderPC_R4/black_signal_ao_compute.h",
+      "sha256": "f9a5ee2a2c56efcc48233631eb0d056b5f9123530e945329a3e706396fa948ac"
+    },
+    {
+      "path": "src/Layers/xrRenderPC_R4/black_signal_ao_kernel.h",
+      "sha256": "7613bed5a0430a2d927c6a01799c124562af689e1910d589c08d6e4cbb0eff32"
+    },
+    {
+      "path": "src/Layers/xrRenderPC_R4/black_signal_ao_contract.h",
+      "sha256": "113628d4ccbfeb6129f9970bd6c2ae1fbe44aee7dfefb318abec029365ad3648"
+    },
+    {
+      "path": "tests/black_signal/ao/bs_ao_blur.cs.hlsl",
+      "sha256": "062fc73acc3977679ce5d32835b3565a97553ab3d21b85d389eafcfe9e1ccad9"
+    },
+    {
+      "path": "tests/black_signal/ao/compile_probe.cpp",
+      "sha256": "0a3d0a319eb5f46cf8f37d759070c7723eef5f826cbaf9612362a72e9c9c4e22"
+    },
+    {
+      "path": "tests/black_signal/ao/test_contract.cpp",
+      "sha256": "1bf6658c82c7ac1fe8cad68a9fa8be98bd6c61ba6617bac7c067cfb853bd6f1b"
+    },
+    {
+      "path": "tests/black_signal/ao/test_gpu.cpp",
+      "sha256": "6d1bfe9a2a6242daf5af3e99b2b39c5736728325b4cdcfacdcc4ffc02595291c"
+    },
+    {
+      "path": "tests/black_signal/ao/prepare_public_tests.py",
+      "sha256": "f27e30e119430208af272e98fbf5c965298458b81f0f08f472f97829905858a0"
+    },
+    {
+      "path": "docs/black-signal-ao.txt",
+      "sha256": "ac66ea4719ab8876ac520c6f8caa5f336b327dea67f97c383e9df7d6745845e9"
+    }
+  ],
+  "external_test_inputs": "Use prepare_public_tests.py with your own licensed effective shader directory. Generated source and absolute-path fixtures stay outside the repository.",
+  "excluded": [
+    "reference_ps.h",
+    "contract_test_sources.h",
+    "raw logs",
+    "executables",
+    "objects",
+    "compiled shader binaries",
+    "game data, profiles and saves"
+  ],
+  "self": "This manifest may accompany the listed files; its own hash is intentionally excluded."
+}

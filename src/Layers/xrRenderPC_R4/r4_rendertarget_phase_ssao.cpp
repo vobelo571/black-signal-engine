@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "black_signal_ao_compute.h"
 
 void set_viewport(ID3DDeviceContext* dev, float w, float h)
 {
@@ -219,6 +220,37 @@ void CRenderTarget::phase_ssfx_ao()
 	p1.set(1.0f, 1.0f);
 	set_viewport_size(HW.pContext, w, h);
 
+    struct BSAOSurface
+    {
+        ID3D11Texture2D* value = nullptr;
+        ~BSAOSurface() { _RELEASE(value); }
+    } bs_surface;
+    bool bs_compare = false;
+    if (BlackSignalAO::requested() && ScaleFactor == 1.0f && ps_ssfx_ao.x == 1.0f && !RImplementation.o.dx10_msaa)
+    {
+        bs_surface.value = static_cast<ID3D11Texture2D*>(rt_ssfx_temp->pTexture->surface_get());
+        if (!bs_ao_compute) bs_ao_compute = new BlackSignalAO(HW.pDevice, HW.pContext);
+        if (bs_ao_compute->prepare(bs_surface.value))
+        {
+            bs_compare = bs_ao_compute->wants_compare();
+            if (!bs_compare)
+            {
+                bs_ao_compute->run(bs_surface.value, rt_Position->pTexture->get_SRView());
+                return;
+            }
+        }
+    }
+
+    else if (BlackSignalAO::requested())
+    {
+        static bool bs_logged_ineligible = false;
+        if (!bs_logged_ineligible)
+        {
+            Msg("BS_AO event=fallback reason=scale_or_msaa scale=%.6f msaa=%u", ps_ssfx_ao.x, static_cast<unsigned>(RImplementation.o.dx10_msaa));
+            bs_logged_ineligible = true;
+        }
+    }
+
 	// BLUR PHASE 1 //////////////////////////////////////////////////////////
 	u_setrt(rt_ssfx_temp3, 0, 0, 0);
 	RCache.set_CullMode(CULL_NONE);
@@ -300,6 +332,9 @@ void CRenderTarget::phase_ssfx_ao()
 	RCache.set_c("ao_setup", ps_ssfx_ao);
 	RCache.set_Geometry(g_combine);
 	RCache.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);
+
+    if (bs_compare)
+        bs_ao_compute->compare(bs_surface.value, rt_Position->pTexture->get_SRView());
 
 	set_viewport_size(HW.pContext, w, h);
 }

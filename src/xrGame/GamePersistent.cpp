@@ -1,4 +1,5 @@
 #include "pch_script.h"
+#include "xrEngine/black_signal_frame_profile.h"
 #include "gamepersistent.h"
 #include "../xrEngine/fmesh.h"
 #include "../xrEngine/xr_ioconsole.h"
@@ -677,6 +678,8 @@ extern CUISequencer* g_tutorial2;
 void CGamePersistent::OnFrame()
 {
 	PROF_EVENT("CGamePersistent OnFrame", PROF_CAT(GameLogic));
+    const bool bs_detail = black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame);
+    black_signal::FrameScope bs_frame("persistent_on_frame", bs_detail, Device.dwFrame, Device.dwPrecacheFrame);
 	if (Device.dwPrecacheFrame == 5 && m_intro_event.empty())
 	{
 		m_intro_event.bind(this, &CGamePersistent::game_loaded);
@@ -698,13 +701,13 @@ void CGamePersistent::OnFrame()
 #ifdef DEBUG
     ++m_frame_counter;
 #endif
-	if (!g_dedicated_server && !m_intro_event.empty()) m_intro_event();
+	if (!g_dedicated_server && !m_intro_event.empty()) { black_signal::FrameScope bs_scope("persistent_intro_callback", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); m_intro_event(); }
 
 	if (!g_dedicated_server && Device.dwPrecacheFrame == 0 && !m_intro && m_intro_event.empty())
 		load_screen_renderer.stop();
 
 	if (!m_pMainMenu->IsActive())
-		m_pMainMenu->DestroyInternal(false);
+		{ black_signal::FrameScope bs_scope("persistent_menu_destroy", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); m_pMainMenu->DestroyInternal(false); }
 
 	if (!g_pGameLevel) return;
 	if (!g_pGameLevel->bReady) return;
@@ -789,27 +792,27 @@ void CGamePersistent::OnFrame()
 		}
 #endif // MASTER_GOLD
 	}
-	inherited::OnFrame();
+	{ black_signal::FrameScope bs_scope("persistent_environment", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); inherited::OnFrame(); }
 
 	if (!Device.Paused())
 	{
 		if (!mt_Scheduler)
 		{
 			PROF_EVENT("Sheduler", PROF_CAT(GameLogic));
-			::Engine.Sheduler.Update();
+			{ black_signal::FrameScope bs_scope("persistent_scheduler", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ::Engine.Sheduler.Update(); }
 		}
 		else
 		{
             if (!mt_SchedulerRT)
             {
                 PROF_EVENT("Sheduler RT", PROF_CAT(GameLogic));
-                ::Engine.Sheduler.UpdateInit();
-                ::Engine.Sheduler.UpdateRT();
+                { black_signal::FrameScope bs_scope("persistent_scheduler_init", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ::Engine.Sheduler.UpdateInit(); }
+                { black_signal::FrameScope bs_scope("persistent_scheduler_rt", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); ::Engine.Sheduler.UpdateRT(); }
             }
 		}
 
 		// update weathers ambient
-		WeathersUpdate();
+		{ black_signal::FrameScope bs_scope("persistent_weather_ambient", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); WeathersUpdate(); }
 	}
 
 	if (0 != pDemoFile)
@@ -838,7 +841,7 @@ void CGamePersistent::OnFrame()
     if ((m_last_stats_frame + 1) < m_frame_counter)
         profiler().clear();
 #endif
-	UpdateDof();
+	{ black_signal::FrameScope bs_scope("persistent_dof", bs_detail, Device.dwFrame, Device.dwPrecacheFrame); UpdateDof(); }
 }
 
 void CGamePersistent::ImGui_OnRender(LPCSTR name)

@@ -1,4 +1,4 @@
-// Separate console-only integration harness. Never shipped in Setup.exe.
+﻿// Separate console-only integration harness. Never shipped in Setup.exe.
 // Compile with Framework64 csc /target:exe /platform:x64 /r:System.Windows.Forms.dll
 // /r:System.IO.Compression.dll /r:System.Web.Extensions.dll Test-SetupIntegration.cs
 // Run ONLY after coordinator approval:
@@ -131,6 +131,30 @@ internal static class SetupIntegration
                 Check(InvokeBackend(form,method,logField)==expectedLauncher,"Second install not verified by GUI");
                 SameSnapshot(privateData,data);
                 foreach(KeyValuePair<string,string> item in original)Check(Hash(item.Key)==item.Value,"Original changed on refresh: "+item.Key);
+                // Simulate a managed older release in this GUID fixture, then exercise GUI Auto update.
+                GuardFixture();
+                string binaryDir=Path.Combine(game,"bin-blacksignal");
+                foreach(string file in new[]{"package.json","install-state.json"})
+                {
+                    string path=Path.Combine(binaryDir,file);
+                    Dictionary<string,object> metadata=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(path));
+                    metadata["version"]="older-fixture-release";Write(path,Json.Serialize(metadata));
+                }
+                string originalBackup=Hash(Path.Combine(binaryDir,"backup","modlist.original.txt"));
+                Check(InvokeBackend(form,method,logField)==expectedLauncher,"GUI automatic update not verified");
+                Check(File.Exists(Path.Combine(binaryDir,"update-transaction.json")),"Update journal missing");
+                SameSnapshot(privateData,data);
+                Check(Hash(Path.Combine(binaryDir,"backup","modlist.original.txt"))==originalBackup,"Original profile backup changed");
+                Write(Path.Combine(data,"savedgames","after-update.scop"),"progress-after-update");
+                privateData=Snapshot(data);
+                FieldInfo rollbackField=type.GetField("rollbackOperation",BindingFlags.NonPublic|BindingFlags.Instance);
+                Check(rollbackField!=null,"GUI rollback operation missing");
+                rollbackField.SetValue(form,true);
+                try{Check(InvokeBackend(form,method,logField)==expectedLauncher,"GUI binary rollback not verified");}
+                finally{rollbackField.SetValue(form,false);}
+                SameSnapshot(privateData,data);
+                Dictionary<string,object> restored=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(binaryDir,"install-state.json")));
+                Check((string)restored["version"]=="older-fixture-release","Rollback did not restore previous version");
                 // Corrupt ONLY the fixture's installed engine, then prove rejection precedes all changes.
                 string engine=Path.Combine(game,"bin-blacksignal","BlackSignalDX11AVX.exe");
                 GuardFixture();File.AppendAllText(engine,"fixture-corruption",Utf8);

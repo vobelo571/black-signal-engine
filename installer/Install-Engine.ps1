@@ -1,9 +1,26 @@
-﻿param([ValidateSet('Validate','Apply','Rollback')][string]$Mode='Validate',
+﻿param([ValidateSet('Validate','Apply','Rollback','Update','RollbackUpdate','Auto')][string]$Mode='Validate',
       [string]$PackagePath,[Parameter(Mandatory=$true)][string]$GameRoot,[Parameter(Mandatory=$true)][string]$MO2Root,[switch]$NoDesktopShortcut)
 $ErrorActionPreference='Stop'
-if(-not $PackagePath){$PackagePath=$PSScriptRoot}
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $OutputEncoding=[Text.UTF8Encoding]::new($false)
+if(-not $PackagePath){$PackagePath=$PSScriptRoot}
+if($Mode -eq 'Auto') {
+    $existingState=Join-Path $GameRoot 'bin-blacksignal/install-state.json'
+    $Mode='Apply'
+    if(Test-Path -LiteralPath $existingState -PathType Leaf) {
+        $current=Get-Content -LiteralPath $existingState -Raw -Encoding UTF8|ConvertFrom-Json
+        $incoming=Get-Content -LiteralPath (Join-Path $PackagePath 'package.json') -Raw -Encoding UTF8|ConvertFrom-Json
+        if($current.version -ne $incoming.version){$Mode='Update'}
+    }
+}
+if($Mode -in @('Update','RollbackUpdate')) {
+    $updater=Join-Path $PackagePath 'Update-Engine.ps1'
+    if(-not(Test-Path -LiteralPath $updater -PathType Leaf)){throw 'Update helper missing from package'}
+    $updateMode=if($Mode -eq 'Update'){'Apply'}else{'Rollback'}
+    & $updater -Mode $updateMode -PackagePath $PackagePath -GameRoot $GameRoot -MO2Root $MO2Root
+    Write-Output ("BS_SETUP_SUCCESS launcher="+(Join-Path $GameRoot 'bin-blacksignal/Launch-BlackSignal.cmd'))
+    return
+}
 $game=[IO.Path]::GetFullPath($GameRoot).TrimEnd('\')
 $mo2=[IO.Path]::GetFullPath($MO2Root).TrimEnd('\')
 if ($game -match '[";|\r\n]' -or $mo2 -match '[";|\r\n]') { throw 'Unsupported quote/delimiter in game or MO2 path' }
@@ -209,6 +226,7 @@ Copy-Item -LiteralPath (Join-Path $package 'Install-Engine.ps1') -Destination (J
 Copy-Item -LiteralPath (Join-Path $package 'package.json') -Destination (Join-Path $stageBin 'package.json')
 Copy-Item -LiteralPath (Join-Path $package 'License.txt') -Destination (Join-Path $stageBin 'License.txt')
 Copy-Item -LiteralPath (Join-Path $package 'BUILD.json') -Destination (Join-Path $stageBin 'BUILD.json')
+if(Test-Path -LiteralPath (Join-Path $package 'VALIDATION.json')){Copy-Item -LiteralPath (Join-Path $package 'VALIDATION.json') -Destination $stageBin}
 $seedFiles=@()
 foreach($item in Get-ChildItem -LiteralPath $sourceData -Force) {
     if ($item.Name -in @('logs','screenshots','shaders_cache')) { continue }

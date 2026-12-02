@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "black_signal_profile.h"
+#include "black_signal_frame_profile.h"
 #include "igame_level.h"
 #include "igame_persistent.h"
 
@@ -223,8 +224,8 @@ void IGame_Level::OnFrame()
 
 	// Update all objects
 	VERIFY(bReady);
-	Objects.Update(false);
-	g_hud->OnFrame();
+	{ black_signal::FrameScope bs_scope("level_objects_update", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame); Objects.Update(false); }
+	{ black_signal::FrameScope bs_scope("level_hud_update", black_signal::frame_profile_detail(Device.dwFrame, Device.dwPrecacheFrame), Device.dwFrame, Device.dwPrecacheFrame); g_hud->OnFrame(); }
 
 	// Ambience
 	if (Sounds_Random.size() && (Device.dwTimeGlobal > Sounds_Random_dwNextTime))
