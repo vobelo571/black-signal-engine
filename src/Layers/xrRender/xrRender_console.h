@@ -80,6 +80,8 @@ extern ECORE_API float ps_r__Tree_w_rot;
 extern ECORE_API float ps_r__Tree_w_speed;
 extern ECORE_API float ps_r__Tree_w_amp;
 extern ECORE_API float ps_r__Tree_SBC; // scale bias correct
+extern ECORE_API float ps_bs_tree_lod_quality;
+extern ECORE_API float ps_bs_tree_shadow_simplify;
 extern ECORE_API Fvector ps_r__Tree_Wave;
 
 extern ECORE_API float ps_r__WallmarkTTL;

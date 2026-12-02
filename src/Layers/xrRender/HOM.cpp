@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "HOM.h"
+#include "../../xrCDB/hom_vertex_welder.h"
 #include "occRasterizer.h"
 #include "../../xrEngine/GameFont.h"
 
@@ -93,11 +94,30 @@ void CHOM::Load()
 
 	// Load tris and merge them
 	CDB::Collector CL;
-	while (!S->eof())
+	if (!black_signal::hom_use_spatial_welding(std::size_t(S->length() / sizeof(HOM_poly)) * 3))
 	{
-		HOM_poly P;
-		S->r(&P, sizeof(P));
-		CL.add_face_packed_D(P.v1, P.v2, P.v3, P.flags, 0.01f);
+		while (!S->eof())
+		{
+			HOM_poly P;
+			S->r(&P, sizeof(P));
+			CL.add_face_packed_D(P.v1, P.v2, P.v3, P.flags, 0.01f);
+		}
+	}
+	else
+	{
+		// Discard the temporary index before adjacency/model construction.
+		black_signal::HomVertexWelder<decltype(CL.verts)> welder(CL.verts, 0.01f);
+		while (!S->eof())
+		{
+			HOM_poly P;
+			S->r(&P, sizeof(P));
+			CDB::TRI triangle;
+			triangle.verts[0] = static_cast<u32>(welder.pack(P.v1));
+			triangle.verts[1] = static_cast<u32>(welder.pack(P.v2));
+			triangle.verts[2] = static_cast<u32>(welder.pack(P.v3));
+			triangle.dummy = P.flags;
+			CL.faces.push_back(triangle);
+		}
 	}
 
 	// Determine adjacency

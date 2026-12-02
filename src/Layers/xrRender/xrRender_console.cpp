@@ -136,6 +136,9 @@ float ps_r__Tree_w_speed = 1.00f;
 float ps_r__Tree_w_amp = 0.005f;
 Fvector ps_r__Tree_Wave = {.1f, .01f, .11f};
 float ps_r__Tree_SBC = 1.5f; // scale bias correct
+// Black Signal opt-in progressive-tree LOD controls. Zero preserves upstream.
+float ps_bs_tree_lod_quality = 0.f;
+float ps_bs_tree_shadow_simplify = 0.f;
 
 float ps_r__WallmarkTTL = 50.f;
 float ps_r__WallmarkSHIFT = 0.0001f;
@@ -1390,6 +1393,10 @@ void xrRender_initconsole()
 	Fvector tw_min, tw_max;
 
 	CMD4(CCC_Float, "r__geometry_lod", &ps_r__LOD, 0.1f, 1.5f);
+#if RENDER!=R_R1
+	CMD4(CCC_Float, "bs_tree_lod_quality", &ps_bs_tree_lod_quality, 0.f, 1.f);
+	CMD4(CCC_Float, "bs_tree_shadow_simplify", &ps_bs_tree_shadow_simplify, 0.f, 1.f);
+#endif
 	//.	CMD4(CCC_Float,		"r__geometry_lod_pow",	&ps_r__LOD_Power,			0,		2		);
 
 	//.	CMD4(CCC_Float,		"r__detail_density",	&ps_r__Detail_density,		.05f,	0.99f	);

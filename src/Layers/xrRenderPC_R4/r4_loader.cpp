@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../../xrEngine/black_signal_profile.h"
 #include "r4.h"
 #include "../xrRender/ResourceManager.h"
 #include "../xrRender/fbasicvisual.h"
@@ -22,6 +23,7 @@
 
 void CRender::level_Load(IReader* fs)
 {
+	black_signal::ProfileSpan bs_span("render_level_load");
 	R_ASSERT(0!=g_pGameLevel);
 	R_ASSERT(!b_loaded);
 
@@ -88,7 +90,10 @@ void CRender::level_Load(IReader* fs)
 		// Details
 		//		g_pGamePersistent->LoadTitle("st_loading_details");
 		g_pGamePersistent->LoadTitle();
-		Details->Load();
+		{
+			black_signal::ProfileSpan bs_details("details_load");
+			Details->Load();
+		}
 	}
 
 	// Sectors
@@ -100,7 +105,10 @@ void CRender::level_Load(IReader* fs)
 	Load3DFluid();
 
 	// HOM
-	HOM.Load();
+	{
+		black_signal::ProfileSpan bs_hom("hom_load");
+		HOM.Load();
+	}
 
 	// Lights
 	// pApp->LoadTitle			("Loading lights...");
@@ -200,6 +208,7 @@ void CRender::level_Unload()
 
 void CRender::LoadBuffers(CStreamReader* base_fs, BOOL _alternative)
 {
+	black_signal::ProfileSpan bs_span("geometry_buffers");
 	R_ASSERT2(base_fs, "Could not load geometry. File not found.");
 	dxRenderDeviceRender::Instance().Resources->Evict();
 	//	u32	dwUsage					= D3DUSAGE_WRITEONLY;
@@ -286,14 +295,18 @@ void CRender::LoadBuffers(CStreamReader* base_fs, BOOL _alternative)
 
 void CRender::LoadVisuals(IReader* fs)
 {
+	black_signal::ProfileSpan bs_span("visuals");
 	IReader* chunk = 0;
 	u32 index = 0;
 	dxRender_Visual* V = 0;
 	ogf_header H;
+	u32 bs_tree_st = 0, bs_tree_pm = 0;
 
 	while ((chunk = fs->open_chunk(index)) != 0)
 	{
 		chunk->r_chunk_safe(OGF_HEADER, &H, sizeof(H));
+		if (H.type == MT_TREE_ST) ++bs_tree_st;
+		if (H.type == MT_TREE_PM) ++bs_tree_pm;
 		V = Models->Instance_Create(H.type);
 		V->Load(0, chunk, 0);
 		Visuals.push_back(V);
@@ -301,10 +314,13 @@ void CRender::LoadVisuals(IReader* fs)
 		chunk->close();
 		index++;
 	}
+	if (black_signal::profile_enabled())
+		Msg("BS_VISUALS v=1 total=%u tree_st=%u tree_pm=%u", index, bs_tree_st, bs_tree_pm);
 }
 
 void CRender::LoadLights(IReader* fs)
 {
+	black_signal::ProfileSpan bs_span("lights");
 	// lights
 	Lights.Load(fs);
 	Lights.LoadHemi();
@@ -319,6 +335,7 @@ struct b_portal
 
 void CRender::LoadSectors(IReader* fs)
 {
+	black_signal::ProfileSpan bs_span("sectors");
 	// allocate memory for portals
 	u32 size = fs->find_chunk(fsL_PORTALS);
 	R_ASSERT(0==size%sizeof(b_portal));

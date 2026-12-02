@@ -1,0 +1,1 @@
+The bundled soft_oal.dll matches the official OpenAL Soft 1.19.1 Win64 binary. Corresponding unmodified source is included as openal-soft-1.19.1-source.tar.bz2. Upstream: https://openal-soft.org/openal-releases/openal-soft-1.19.1.tar.bz2 . Licensed under LGPL; see OpenAL-Soft-1.19.1-COPYING.txt.

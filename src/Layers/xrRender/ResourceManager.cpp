@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "../../xrEngine/black_signal_profile.h"
 #include "xrRender_console.h"
 #pragma hdrstop
 
@@ -383,6 +384,7 @@ void CResourceManager::Delete(const Shader* S)
 
 void CResourceManager::DeferredUpload()
 {
+	black_signal::ProfileSpan bs_span("textures_deferred_upload");
 	PROF_EVENT("CResourceManager::DeferredUpload", PROF_CAT(Streaming));
 	if (!RDEVICE.b_is_Ready) return;
 

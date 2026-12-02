@@ -51,6 +51,7 @@ class FTreeVisual_PM : public FTreeVisual
 private:
 	FSlideWindowItem* pSWI;
 	u32 last_lod;
+	u32 last_shadow_lod; // Black Signal: never reuse shadow simplification in the visible pass.
 public:
 	FTreeVisual_PM(void);
 	virtual ~FTreeVisual_PM(void);

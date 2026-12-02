@@ -9,6 +9,7 @@
 #include "../../build_config_defines.h"
 
 #include "ftreevisual.h"
+#include "black_signal_tree_lod.h"
 
 shared_str m_xform;
 shared_str m_xform_v;
@@ -312,6 +313,7 @@ FTreeVisual_PM::FTreeVisual_PM(void)
 {
 	pSWI = 0;
 	last_lod = 0;
+	last_shadow_lod = 0;
 }
 
 FTreeVisual_PM::~FTreeVisual_PM(void)
@@ -337,6 +339,15 @@ void FTreeVisual_PM::Render(float LOD)
 {
 	inherited::Render(LOD);
 	int lod_id = last_lod;
+#if RENDER!=R_R1
+	if (ps_bs_tree_lod_quality > 0.f || ps_bs_tree_shadow_simplify > 0.f)
+	{
+		const bool shadow_pass = RImplementation.phase == CRender::PHASE_SMAP;
+		lod_id = static_cast<int>(black_signal::select_tree_lod(LOD, pSWI->count,
+			last_lod, last_shadow_lod, ps_bs_tree_lod_quality, ps_bs_tree_shadow_simplify, shadow_pass));
+	}
+	else
+#endif
 	if (LOD >= 0.f)
 	{
 		lod_id = iFloor((1.f - LOD) * float(pSWI->count - 1) + 0.5f);

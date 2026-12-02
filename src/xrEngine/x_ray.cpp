@@ -33,6 +33,9 @@
 #include "xrSash.h"
 #include "MonitorList.h"
 #include "renderdoc_integration.h"
+#include "black_signal_load_trace.h"
+#include <chrono>
+#include <mutex>
 
 extern "C" void XR_EARLY_INIT();
 
@@ -1109,6 +1112,7 @@ int APIENTRY WinMain_impl(HINSTANCE hInstance,
 
 	InitSettings();
 	Msg(XRAY_MONOLITH_VERSION);
+	Msg("Black Signal Engine 0.4-dev | upstream MT 707ca768 | script preprocessing, HOM, script cache, tree LOD, precache tracing | experimental");
 
 	{
 		FS_FileSet fset;
@@ -1523,6 +1527,36 @@ void CApplication::OnEvent(EVENT E, u64 P1, u64 P2)
 	}
 }
 
+namespace
+{
+// Only the opt-in path reads the clock, locks, or writes extra log records.
+void bs_load_event(black_signal::LoadEventKind kind)
+{
+    static const bool enabled = black_signal::load_profile_requested(Core.Params);
+    if (!enabled)
+        return;
+    static std::mutex mutex;
+    static black_signal::LoadTrace trace;
+    const std::lock_guard<std::mutex> lock(mutex);
+    const auto now = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+    const auto sink = [](const black_signal::LoadEvent& event)
+    {
+        const char* name = event.kind == black_signal::LoadEventKind::begin ? "begin" :
+            event.kind == black_signal::LoadEventKind::phase ? "phase" : "end";
+        Msg("BS_LOAD v=1 event=%s cycle=%llu phase=%llu duration_us=%llu elapsed_us=%llu",
+            name, static_cast<unsigned long long>(event.cycle), static_cast<unsigned long long>(event.phase),
+            static_cast<unsigned long long>(event.duration_us), static_cast<unsigned long long>(event.elapsed_us));
+    };
+    switch (kind)
+    {
+    case black_signal::LoadEventKind::begin: trace.begin(now, sink); break;
+    case black_signal::LoadEventKind::phase: trace.stage(now, sink); break;
+    case black_signal::LoadEventKind::end: trace.end(now, sink); break;
+    }
+}
+}
+
 static CTimer phase_timer;
 extern ENGINE_API BOOL g_appLoaded = FALSE;
 ENGINE_API int psLoadingScreenEarly = 0;
@@ -1532,6 +1566,7 @@ extern ENGINE_API BOOL g_bootComplete = FALSE;
 
 void CApplication::LoadBegin()
 {
+	bs_load_event(black_signal::LoadEventKind::begin);
 	ll_dwReference++;
 	if (1 == ll_dwReference)
 	{
@@ -1566,6 +1601,7 @@ void CApplication::LoadEnd()
 		m_loading_logo[0] = 0;
 		// DUMP_PHASE;
 	}
+	bs_load_event(black_signal::LoadEventKind::end);
 }
 
 void CApplication::destroy_loading_shaders()
@@ -1611,6 +1647,7 @@ void CApplication::LoadTitleInt(LPCSTR str1, LPCSTR str2, LPCSTR str3)
 
 void CApplication::LoadStage()
 {
+	bs_load_event(black_signal::LoadEventKind::phase);
 	load_stage++;
 	VERIFY(ll_dwReference);
 	Msg("* phase time: %d ms", phase_timer.GetElapsed_ms());

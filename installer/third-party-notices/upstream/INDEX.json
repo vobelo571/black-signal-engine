@@ -1,0 +1,1791 @@
+{
+  "upstream_commit": "707ca7680f38ef7aba11b311946ccd39de1f797a",
+  "scope": "Retained local upstream notice files and distinct source-comment grants; excludes samples/tests. Inventory is not a claim that every optional library is linked.",
+  "notices": [
+    {
+      "file": "src/3rd party/cximage/license.txt",
+      "source": "src/3rd party/cximage/license.txt",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/cximage/license.txt",
+      "kind": "complete notice file",
+      "sha256": "156743faaaf7f337683ed890010470574c95f9aa78eed1cf7466b842fc1df58d"
+    },
+    {
+      "file": "src/3rd party/cximage/xfile.h.notice-1.txt",
+      "source": "src/3rd party/cximage/xfile.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/cximage/xfile.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "0257e0447ff4ef744387803bea766c8f398809336277b48ca834154d3fbd0a22"
+    },
+    {
+      "file": "src/3rd party/cximage/ximage.h.notice-1.txt",
+      "source": "src/3rd party/cximage/ximage.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/cximage/ximage.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "117661f1e99e00182773970e33a6e0da743f5c3c289fe8a9256af702156a09cd"
+    },
+    {
+      "file": "src/3rd party/cximage/ximaiter.h.notice-0.txt",
+      "source": "src/3rd party/cximage/ximaiter.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/cximage/ximaiter.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "90e44e75de445d63ad25aa57cfdee890841d37438b0dbceb0770f50b785ae69a"
+    },
+    {
+      "file": "src/3rd party/DXERR/dxerr.cpp.notice-0.txt",
+      "source": "src/3rd party/DXERR/dxerr.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/DXERR/dxerr.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "36883c43e92ffd13172f77df4ad9a347f16ac86e17a7a03bb0e97a151c6708e9"
+    },
+    {
+      "file": "src/3rd party/DXERR/dxerr.h.notice-0.txt",
+      "source": "src/3rd party/DXERR/dxerr.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/DXERR/dxerr.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "211f3615e6a2cd1af7a4164ba6fbc93624f36eef08cc8ca9e8d171481de658b1"
+    },
+    {
+      "file": "src/3rd party/fast_dynamic_cast/fast_dynamic_cast.hpp.notice-0.txt",
+      "source": "src/3rd party/fast_dynamic_cast/fast_dynamic_cast.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/fast_dynamic_cast/fast_dynamic_cast.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "7e9715d205b2f8b265227b827b6e55881fbaa2e5f1cf4f67b2e72dae92b6353e"
+    },
+    {
+      "file": "src/3rd party/giflib/dgif_lib.c.notice-1.txt",
+      "source": "src/3rd party/giflib/dgif_lib.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/giflib/dgif_lib.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "8af97a82a86f7d986e9a76ca8b39d8e7fbd0ff8241a4bc6c71bb014c7c0bf7a8"
+    },
+    {
+      "file": "src/3rd party/giflib/gif_err.c.notice-1.txt",
+      "source": "src/3rd party/giflib/gif_err.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/giflib/gif_err.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "0da1f84d18aa0c857a7b46fe07da99756e985f44f82fb5417d17320063d62379"
+    },
+    {
+      "file": "src/3rd party/giflib/gif_font.c.notice-1.txt",
+      "source": "src/3rd party/giflib/gif_font.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/giflib/gif_font.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "b1a4e880477ff957ee91a4f0eca9891d7021b789196f3a2f3caa0741864798f3"
+    },
+    {
+      "file": "src/3rd party/giflib/openbsd-reallocarray.c.notice-0.txt",
+      "source": "src/3rd party/giflib/openbsd-reallocarray.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/giflib/openbsd-reallocarray.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "908ac8edf5fafe5a1b502611559fe33a479cfd9580a5af650d250e089f323af6"
+    },
+    {
+      "file": "src/3rd party/imgui/imgui.cpp.notice-0.txt",
+      "source": "src/3rd party/imgui/imgui.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/imgui/imgui.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "0de013465c7967149d31b83616125a2e8a14cbc9f9a245f19a37055e964591b7"
+    },
+    {
+      "file": "src/3rd party/imgui/imgui_draw.cpp.notice-253.txt",
+      "source": "src/3rd party/imgui/imgui_draw.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/imgui/imgui_draw.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "7d92b10af0c7f092a4f850a7684aeecac7b00a279eac624e6bad48b260eb72bc"
+    },
+    {
+      "file": "src/3rd party/imgui/imstb_rectpack.h.notice-41.txt",
+      "source": "src/3rd party/imgui/imstb_rectpack.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/imgui/imstb_rectpack.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "10ed5a55912965c9846c947486fc42a537c6e7f92dbabd68bf26963da320e46d"
+    },
+    {
+      "file": "src/3rd party/lua-extensions/lmarshal.c.notice-0.txt",
+      "source": "src/3rd party/lua-extensions/lmarshal.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/lua-extensions/lmarshal.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "b4db65341ff64539d3bda412c8dbf867fa23404ea3cfae91849ac1c9339a190e"
+    },
+    {
+      "file": "src/3rd party/lua-extensions/luapanda.cpp.notice-0.txt",
+      "source": "src/3rd party/lua-extensions/luapanda.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/lua-extensions/luapanda.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "f8536d930b92c8d2581ebe36a580e4a5527997ab5e1822b0887664e6f4ee1c02"
+    },
+    {
+      "file": "src/3rd party/lua-extensions/luapanda.h.notice-22.txt",
+      "source": "src/3rd party/lua-extensions/luapanda.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/lua-extensions/luapanda.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "c554cd7e8fc6d65e27c3f7fae9b3b63f745309e741f5eb6843a3dcf4333068a2"
+    },
+    {
+      "file": "src/3rd party/luabind/adopt_policy.hpp.notice-0.txt",
+      "source": "src/3rd party/luabind/adopt_policy.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/adopt_policy.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "94f0e11e7559a54e5c97b3901f29f7e17c60f47900347c827176d5c93e966307"
+    },
+    {
+      "file": "src/3rd party/luabind/back_reference.hpp.notice-0.txt",
+      "source": "src/3rd party/luabind/back_reference.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/back_reference.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "ddd80758fa85309c100cdb6e8b59dcf96e9a21213217f9a23be39ad9b3a906fd"
+    },
+    {
+      "file": "src/3rd party/luabind/iterator_policy.hpp.notice-0.txt",
+      "source": "src/3rd party/luabind/iterator_policy.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/iterator_policy.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "3444cc3d8b3a84109788c474faa7a8422c3c1993cd178335c5e5b6f54a96b991"
+    },
+    {
+      "file": "src/3rd party/luabind/prefix.hpp.notice-0.txt",
+      "source": "src/3rd party/luabind/prefix.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/prefix.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "38fbd5ba22401f4571a9100cfb4adf61542d5b695fb3157f097c3b39da029fdf"
+    },
+    {
+      "file": "src/3rd party/magic_enum/magic_enum.hpp.notice-0.txt",
+      "source": "src/3rd party/magic_enum/magic_enum.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/magic_enum/magic_enum.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "cac6416fb602869d37a770167ef936855d3949acbc6e6e5f996b1aa2c20d3ac6"
+    },
+    {
+      "file": "src/3rd party/magic_enum/magic_enum_containers.hpp.notice-0.txt",
+      "source": "src/3rd party/magic_enum/magic_enum_containers.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/magic_enum/magic_enum_containers.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "b0143f677aa62d98674f0dea4817323fb471a4185ec32f52e47d109aea50f35e"
+    },
+    {
+      "file": "src/3rd party/optick-git/LICENSE",
+      "source": "src/3rd party/optick-git/LICENSE",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/optick-git/LICENSE",
+      "kind": "complete notice file",
+      "sha256": "f7825b664d9e2c3030b5b686825336ce9cdd17ff5c6e4cf5680e4fbc8076b20e"
+    },
+    {
+      "file": "src/3rd party/reshade/reshade.hpp.notice-0.txt",
+      "source": "src/3rd party/reshade/reshade.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/reshade/reshade.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "ee5cd7c0150a7aedf393ee9d14fdc1204d115b464ba4aa9490846b2892aa38eb"
+    },
+    {
+      "file": "src/3rd party/reshade/reshade_overlay.hpp.notice-0.txt",
+      "source": "src/3rd party/reshade/reshade_overlay.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/reshade/reshade_overlay.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "398c9ff32f20ec90e13c82a326c3660e580c8c2ec2424c400ae1251396d4c4d4"
+    },
+    {
+      "file": "src/3rd party/robin_hood/robin_hood.h.notice-0.txt",
+      "source": "src/3rd party/robin_hood/robin_hood.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/robin_hood/robin_hood.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "da78261f3ea5d1669fa9a085eb9ba3216ad860565c92e1e94aedb61928a18b77"
+    },
+    {
+      "file": "src/3rd party/tbb/aggregator.h.notice-0.txt",
+      "source": "src/3rd party/tbb/aggregator.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/tbb/aggregator.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "1fd365545ada817b52f73944b8faaa4e3791bd0c3386453e37d407498209ee7d"
+    },
+    {
+      "file": "src/3rd party/tbb/blocked_rangeNd.h.notice-0.txt",
+      "source": "src/3rd party/tbb/blocked_rangeNd.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/tbb/blocked_rangeNd.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "89854eea0bad38b06a4252ba1c93dda59dcb7d4341c08e9ab7d8e3655cee12f9"
+    },
+    {
+      "file": "src/3rd party/tbb/concurrent_map.h.notice-0.txt",
+      "source": "src/3rd party/tbb/concurrent_map.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/tbb/concurrent_map.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "994145f45239dd0dd409ea98fc8c05563c6b05f7629e5726b4025c4fb7646ff1"
+    },
+    {
+      "file": "src/3rd party/stackwalker/include/StackWalker.h.notice-0.txt",
+      "source": "src/3rd party/stackwalker/include/StackWalker.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/stackwalker/include/StackWalker.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "d77a2183baeb306625b70a21f385bc907ed334fc334e446b58e7ef11021e8e59"
+    },
+    {
+      "file": "src/3rd party/optick-git/src/optick.config.h.notice-0.txt",
+      "source": "src/3rd party/optick-git/src/optick.config.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/optick-git/src/optick.config.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "89d688f0488f73927520f239c2dd457e42aea11389b3722cacbd2c57d79bf8e8"
+    },
+    {
+      "file": "src/3rd party/optick-git/src/optick_miniz.cpp.notice-0.txt",
+      "source": "src/3rd party/optick-git/src/optick_miniz.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/optick-git/src/optick_miniz.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "0b489bb036c2882e160c5e301fd67483bac3cf3522de024cf35383cf63b99511"
+    },
+    {
+      "file": "src/3rd party/optick-git/src/optick_miniz.cpp.notice-16.txt",
+      "source": "src/3rd party/optick-git/src/optick_miniz.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/optick-git/src/optick_miniz.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "c270bc9bd29fe5110c2a28766ba2bcc019f3f8cfdc760bc1a9802ffb8f2a2f94"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/al/auxeffectslot.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/al/auxeffectslot.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/al/auxeffectslot.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "2f082ca2f64bba88cd6599fcc1ac78e86f935e5c7e523f9a3c16ddba6840903f"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/al/error.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/al/error.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/al/error.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "ae322c4447e26f5285afc78dbb59ef544d2c47549b1133153e7bb8b1a501971a"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/alu.cpp.notice-24.txt",
+      "source": "src/3rd party/OpenAL-new/alc/alu.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/alu.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "2de70d1f36f3a478f580ce6afea930c38e1bfb2c1354b2f032068b1304fd1744"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/panning.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/panning.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/panning.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "3d9ca584456c6f02828944ce19b9ee264a8f3daee188d0b0d17cb7e358a5e864"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/core/bs2b.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/core/bs2b.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/core/bs2b.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "8092c704a151f8a4a828b8bfef7c6755bcef861d0f0aadc61238ee56884948ce"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/core/rtkit.cpp.notice-1.txt",
+      "source": "src/3rd party/OpenAL-new/core/rtkit.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/core/rtkit.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "84a5732f5d50b73715b3fbf26cc45c9245748db9d30ccae83a0ae6e3c22ad430"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/core/rtkit.h.notice-1.txt",
+      "source": "src/3rd party/OpenAL-new/core/rtkit.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/core/rtkit.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "e4d639a17323b066be7808ead570a4b587a08db26e1e4af514d57b94d9eb2596"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/core/mixer/mixer_sse2.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/core/mixer/mixer_sse2.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/core/mixer/mixer_sse2.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "795a8a44d1b8ca586a9ac805721aada1a6ccac140a09f92c6ae20d5eb89953c2"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/backends/loopback.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/backends/loopback.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/backends/loopback.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "29da3cc641a9dbf1294bae6cc33da7d3b91f1a95464f684387628f616f547742"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/backends/null.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/backends/null.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/backends/null.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "ed26fcfa37a01220bcf776e342ca08ccd0f4abd0fb1829301ced40066f769802"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/backends/opensl.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/backends/opensl.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/backends/opensl.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "b9fc24a6ca136cc571f5237f1b82536034946353b635870a7640a1443eb2e209"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/backends/pulseaudio.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/backends/pulseaudio.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/backends/pulseaudio.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "7237e7e38c02ae05cfb37b5bce65d747340a81c8cb9c139ca3ac824c80a68cbd"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/backends/sdl2.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/backends/sdl2.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/backends/sdl2.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "f4295922f86057268e426d857a1831e37006ec43ca2f3408b626a76f1bf1e77f"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/backends/wasapi.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/backends/wasapi.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/backends/wasapi.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "1787cd1310b14986bf3c2a99b4dbcd8932e85df392c5c9398106f665a15635ba"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/autowah.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/autowah.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/autowah.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "2d66fb25a063a38ae8125f3894637df72b524773b03a5e0e185d38fbe7b42d43"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/chorus.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/chorus.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/chorus.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "82b11f63add18279d996610556a003bcde55bf1f93b4a3879f560df3ce59b298"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/compressor.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/compressor.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/compressor.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "95259114a41c20d044d99439a008c0877383ea228763be0483f0fff5be57b2cc"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/dedicated.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/dedicated.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/dedicated.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "a80eb90962791ebca5e241660ca031a0beb96aa5213aca084aa0cb1f6e8999dc"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/echo.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/echo.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/echo.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "9c805a544ba6e91d4a7e1007569b2c8ba5b25644ffde852bced8ce3cc9943c1e"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/reverb.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/reverb.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/reverb.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "78e47dce40e12acae62f2f45c3298419bd26a9c00cb80c0ee73559d3455cf906"
+    },
+    {
+      "file": "src/3rd party/OpenAL-new/alc/effects/vmorpher.cpp.notice-0.txt",
+      "source": "src/3rd party/OpenAL-new/alc/effects/vmorpher.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/OpenAL-new/alc/effects/vmorpher.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "489ca968f27411178d3c4820442419552c1eb7ea8e60bf0100bc16499c1261bf"
+    },
+    {
+      "file": "src/3rd party/ode/ode/src/array.cpp.notice-0.txt",
+      "source": "src/3rd party/ode/ode/src/array.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/ode/ode/src/array.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "54e1d0b7f8086f9e411c35f099a3d08a18294384e6fcf84856a2da36bc5de7ec"
+    },
+    {
+      "file": "src/3rd party/ode/ode/src/collision_kernel.cpp.notice-0.txt",
+      "source": "src/3rd party/ode/ode/src/collision_kernel.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/ode/ode/src/collision_kernel.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "bfcfb3ecf64d03967fd5390e616383cb9c1e23c6303816b3291eaec25ee38d23"
+    },
+    {
+      "file": "src/3rd party/ode/ode/src/stepfast.cpp.notice-0.txt",
+      "source": "src/3rd party/ode/ode/src/stepfast.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/ode/ode/src/stepfast.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "0a992c8ce9ea4bb21ba5ec2e351949fbf9d92ac31124f63f5bc27d25bbe33121"
+    },
+    {
+      "file": "src/3rd party/ode/include/ode/odecpp.h.notice-0.txt",
+      "source": "src/3rd party/ode/include/ode/odecpp.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/ode/include/ode/odecpp.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "95f2af9a2f7be5a24d64e1631713f865bc22138b9343771facedd2d1a84e978b"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvcore/Memory.h.notice-4.txt",
+      "source": "src/3rd party/NVTT/src/nvcore/Memory.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvcore/Memory.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "dedc57d09bb0e2434008754b63600c39c0e01d25b235ed41b35d96dcfc45497b"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvimage/BlockDXT.cpp.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvimage/BlockDXT.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvimage/BlockDXT.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "19251892b1fce8d1e6f2761c3e77897699c7b3c32269186332839a53a9ab0185"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvtt/Compressor.cpp.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvtt/Compressor.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvtt/Compressor.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "936d6919f017aab9215a3b57f93526865a722ae1c4d02fed1ac5d6998ba0e6de"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvtt/cuda/CudaMath.h.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvtt/cuda/CudaMath.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvtt/cuda/CudaMath.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "cbc15ba4af417066dd121e6bf652d62a2ea1e0c482dbf9efa00e1e175404aa6f"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvtt/squish/alpha.cpp.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvtt/squish/alpha.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvtt/squish/alpha.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "c07e2c56720c97d132f2f97deefa58ec39d303db84389e83bb35cd9eea1f2da6"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvtt/squish/fastclusterfit.cpp.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvtt/squish/fastclusterfit.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvtt/squish/fastclusterfit.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "97a12f6b3bfaf9e6b82457f68f806fba8e0c255477583ad7fbacde66f23c4642"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvtt/squish/singlechannelfit.cpp.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvtt/squish/singlechannelfit.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvtt/squish/singlechannelfit.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "f56537328f8cc1627da67e039f53e6d0b91c80cf4854e206fe89e1784413ee14"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvtt/squish/weightedclusterfit.cpp.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvtt/squish/weightedclusterfit.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvtt/squish/weightedclusterfit.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "2536d9ac59c3d300ed68e60cd1788154a1ea2cd4d206613d9711341cd2c47ea3"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvcore/poshlib/posh.c.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvcore/poshlib/posh.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvcore/poshlib/posh.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "9a3bbf14c0beb2a96a0bb5de993fc00dcd8d3a2af5c36da6bfa2ec4afb41f06c"
+    },
+    {
+      "file": "src/3rd party/NVTT/src/nvcore/poshlib/posh.h.notice-0.txt",
+      "source": "src/3rd party/NVTT/src/nvcore/poshlib/posh.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/NVTT/src/nvcore/poshlib/posh.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "6b7e3f5f9da6cdbd2752d268bb6ac65700ebb84dfad35f3e9cba014797e82064"
+    },
+    {
+      "file": "src/3rd party/luajit-2/dynasm/dasm_arm.h.notice-0.txt",
+      "source": "src/3rd party/luajit-2/dynasm/dasm_arm.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/dynasm/dasm_arm.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "69dd1ec3ca7c1f13f1d66a997276720631640d1913c01ad363cb26e37a942f97"
+    },
+    {
+      "file": "src/3rd party/luajit-2/dynasm/dasm_mips.h.notice-0.txt",
+      "source": "src/3rd party/luajit-2/dynasm/dasm_mips.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/dynasm/dasm_mips.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "20a313da28dbefe673bbef061529fdf34d05f9074355bd4e18254c7595058751"
+    },
+    {
+      "file": "src/3rd party/luajit-2/dynasm/dasm_ppc.h.notice-0.txt",
+      "source": "src/3rd party/luajit-2/dynasm/dasm_ppc.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/dynasm/dasm_ppc.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "12ca3faab47092aa0e10e3931e043d1c6f70a00e99cbaab88cd6e32361873eae"
+    },
+    {
+      "file": "src/3rd party/luajit-2/dynasm/dasm_proto.h.notice-0.txt",
+      "source": "src/3rd party/luajit-2/dynasm/dasm_proto.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/dynasm/dasm_proto.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "f3677a87a6daaba3e807ac72f8d9b22893eeef7a675f8d8207d8c80ba78e9324"
+    },
+    {
+      "file": "src/3rd party/luajit-2/dynasm/dasm_x86.h.notice-0.txt",
+      "source": "src/3rd party/luajit-2/dynasm/dasm_x86.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/dynasm/dasm_x86.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "bd08305c6b083d661b891b6e0663c83c07845afc0abec15ff88c6f3cb8ff7b28"
+    },
+    {
+      "file": "src/3rd party/luajit-2/src/lj_alloc.c.notice-0.txt",
+      "source": "src/3rd party/luajit-2/src/lj_alloc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/src/lj_alloc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "bcd2b5e5c9299c93b306cd7dd2643049890ffdfb828b64b1f0b330d89056a20c"
+    },
+    {
+      "file": "src/3rd party/luajit-2/src/luajit.h.notice-0.txt",
+      "source": "src/3rd party/luajit-2/src/luajit.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/src/luajit.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "cdb837584fb58498347e693f041c406578b3957d9cbaebd12594982b0f8bad66"
+    },
+    {
+      "file": "src/3rd party/luajit-2/src/host/minilua.c.notice-2.txt",
+      "source": "src/3rd party/luajit-2/src/host/minilua.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luajit-2/src/host/minilua.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "9a583026c32bea43f01ffeb5b5320d7cdc708aa51beee1104d5b1877f3280479"
+    },
+    {
+      "file": "src/3rd party/luabind/detail/other.hpp.notice-1.txt",
+      "source": "src/3rd party/luabind/detail/other.hpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/detail/other.hpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "c42582e10696e4d111507a386539162a6c7f1910ba7392a87c5480a7f4d306d3"
+    },
+    {
+      "file": "src/3rd party/luabind/luabind/src/class.cpp.notice-0.txt",
+      "source": "src/3rd party/luabind/luabind/src/class.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/luabind/src/class.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "a7e3159050adaa52eccd7ee2c96db1ef363c81b014406ba93341455a878cfca6"
+    },
+    {
+      "file": "src/3rd party/luabind/luabind/src/class_registry.cpp.notice-0.txt",
+      "source": "src/3rd party/luabind/luabind/src/class_registry.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/luabind/src/class_registry.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "7abb19f75e7c2d83c102ac396fa320adadbcb0e5855e7de6b014c2aa91a6694b"
+    },
+    {
+      "file": "src/3rd party/luabind/luabind/src/ref.cpp.notice-1.txt",
+      "source": "src/3rd party/luabind/luabind/src/ref.cpp",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/luabind/luabind/src/ref.cpp",
+      "kind": "verbatim source comment notice",
+      "sha256": "45990862e96929fb5e173352264118808f4a4555916e08478f0617fcde66f54a"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/alphaindex.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/alphaindex.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/alphaindex.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "9cf682c14cb5177c726841b2a4cf1a5aacd8d9dc1fec211a66f6a2ee089e8e03"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/bytestream.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/bytestream.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/bytestream.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "37a5279f20e9a5f66fb922611221cfee805b89866bb60073b9059ef50dac5818"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/casemap.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/casemap.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/casemap.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "a8c0844252d7333beef732e098c04e57f43bd50cdc7aa1e69c217d3644becd1e"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/char16ptr.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/char16ptr.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/char16ptr.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "06274a54e92dbe68110384da250a227f22c9a45b3d8928b970f22e2701710d47"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/edits.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/edits.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/edits.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "bce11f4a062eddadbdda7e0d16c7451a6956b58d5dd60f9c61b204037c1193e5"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/formattedvalue.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/formattedvalue.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/formattedvalue.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2f67dd53a01afa286200b554985b5333e0d3ddeb373a49b343dfa05f81d6317c"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/localebuilder.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/localebuilder.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/localebuilder.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2d3ad3521f800854fb5661790fbacb17895c4798774eb61c799b2225afff1a4e"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/localematcher.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/localematcher.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/localematcher.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "bc7134c948a8843bb9881b4716cf4ef2c8ee0ac6819ab572ff1e5da72672353d"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/nounit.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/nounit.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/nounit.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "c080604ca930c9237f7c6b8ea60ccd282871c7d0994e1b98bcb08f275db9e31e"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/numberformatter.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/numberformatter.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/numberformatter.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "8f94fbe7805ffc60fa0588acc92cbd0e499cb5c154b6813610ece626ad319072"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/stringoptions.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/stringoptions.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/stringoptions.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "9dee3db9ddeea050920d3b0672a15f4387b9e51aa3c962ddc36e6786a6d20e0a"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/stringpiece.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/stringpiece.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/stringpiece.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "6ce065b29640ed3a7ca0d13d1bc2d1ed375032a651183bdcdf1128b78fe7e25c"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/ubiditransform.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/ubiditransform.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/ubiditransform.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "ad469ed11074e764ef3d701ff8adcfa9fece60c312a951d5433483d524157295"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/ucpmap.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/ucpmap.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/ucpmap.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "4caa6702b6863e8f5927b525428589c40fc2bdf973ba06d11c7ab419847395f1"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/ucptrie.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/ucptrie.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/ucptrie.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2ef8480b6069ce2ee64e5f98ff92485b5487fc30465063b77982dbcfefa69929"
+    },
+    {
+      "file": "src/3rd party/icu/include/unicode/umutablecptrie.h.notice-0.txt",
+      "source": "src/3rd party/icu/include/unicode/umutablecptrie.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/icu/include/unicode/umutablecptrie.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "c11f4e2f16489067cf55ffa322a134e509eb857a70c64a1eb3b807ad41375ced"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/aes.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/aes.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/aes.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "59add86d23104831977fb0edc74ed78b588a9cfe4d13041d522ec49b244b1586"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/asn1.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/asn1.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/asn1.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "865a3d0f9be05543d49a2b51907ec69e69b2a178f73b760b6ba4bc1a1aca8112"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/asn1t.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/asn1t.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/asn1t.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "56f8c466afa0b2d4375a762a5d1347a97b68ad168011ae5b52052379dfebabc7"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/bn.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/bn.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/bn.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "75b4adfe6dfeb5aa8205167324be3f5026fa722a25bcb4596a8c5f18e507a68b"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/bn.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/bn.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/bn.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "09801e21390386002e44f0d1971b67639bf0fe66f8c0903b38f6a1b38ca996cd"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/crypto.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/crypto.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/crypto.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "914af3e6500c3b572e9603150e1e31093641b35d376eaccafd518e1545d29124"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/des_old.h.notice-3.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/des_old.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/des_old.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "add58257f2ee5255107907c880fd712b31ffc0e0b77713fb158aada5d426fdab"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/dtls1.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/dtls1.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/dtls1.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "65d17dc5d3e5fe005e099639b0c8436718e395caf7267a50121a9ae789ca9070"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ec.h.notice-3.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ec.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ec.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "4815245aa54709c23ae29a84b0568ecbe072cb09f9e962969d42924a77277f69"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ecdh.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ecdh.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ecdh.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "6165ca4fb27fd0ed6a258395261359d3edd3462359c767e74601f967acff4494"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ecdh.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ecdh.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ecdh.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "7f5a032a0ac0b3a34cf670d231a06e05ba5ecc4fbf006daafea2b2b73de4a60d"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ecdsa.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ecdsa.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ecdsa.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "08781638204e2f65de4d7b463d5f55edb6b5ddd24ed6531b531db2fa94207f59"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/engine.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/engine.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/engine.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "7a73d1563d64bd46671629b25e1e1696a8f8b4d50efa5c022f7acfd1f1981d32"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/e_os2.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/e_os2.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/e_os2.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "67c6b81a013042463caf0d584df1059473abd44ca1e706fe5130735b5789aae1"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ossl_typ.h.notice-0.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ossl_typ.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ossl_typ.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2da0eee78f59f9a346f7cc71312ab7bdf4db85730eabb0068ea86933fb76f9ae"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/pem2.h.notice-0.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/pem2.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/pem2.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "b58b79447128d0d058be986dae8e1e40bb9ad8e1ca0114c5a8d2d36f928bbfb9"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/safestack.h.notice-0.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/safestack.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/safestack.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "14f0164f998b47a3d3d579fa35b1961e03a7388245ba461e20af487f6b724b99"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ssl.h.notice-3.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ssl.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ssl.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "6f7c9657efbc0582f3040dc6679004d7736fe5caa60133e112b795db2113d22b"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/store.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/store.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/store.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "75ea13e0e165d92ded894540a87b330c61ac27eae3070b955e590200d023e86c"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/tls1.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/tls1.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/tls1.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "cc4a9459f38d012cf23b7913f99dd53375573793dd42f09bbce390f74c8152ea"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/openssl/ui.h.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/openssl/ui.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/openssl/ui.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "36748f30e4e03cdd75dfa574706818f3e0a7cf23704bd6262958b4a251967c0d"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/bn_blind.c.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/src/bn_blind.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/bn_blind.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "f930881719bdf882647af5d5694a51b3b4be627ca27fbb97726b859b5cd80cec"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/bn_ctx.c.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/src/bn_ctx.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/bn_ctx.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "07e0b582ad7bde7ba2e5e0de6df7c3ae0c6461973da7c0cd34e4fcd7bae02d35"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/buf_str.c.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/src/buf_str.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/buf_str.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "d64be2ca2f078a176aca0175092cc8cc448f4f12119dfb2a79fc7d81d683d52f"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/dsa_err.c.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/src/dsa_err.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/dsa_err.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "4b07223b98e8aa88f491840a3a68d2a0867fba1376ac1ab3636ab8c4ff25475b"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/eng_ctrl.c.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/src/eng_ctrl.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/eng_ctrl.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "903718fbedddd785b7529fdb65ee8a6bbe7b18a70a7b7992ff281f2a13c24672"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/eng_table.c.notice-0.txt",
+      "source": "src/3rd party/crypto/openssl/src/eng_table.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/eng_table.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "a5d347d130d857325be1bcec6d8e4c1a6e6e579d5e5069c01fbe7c23aa327686"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/md32_common.h.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/src/md32_common.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/md32_common.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "1a0ebd291e636db74a2c89cd07deae6c3e7dfe5dd16d0bb0ffde39c35c71baea"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/rand_win.c.notice-50.txt",
+      "source": "src/3rd party/crypto/openssl/src/rand_win.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/rand_win.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "80aa8fa345dc7986a7124ac9113a0c6703266416e908531858fc603378a20424"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/sha256.c.notice-1.txt",
+      "source": "src/3rd party/crypto/openssl/src/sha256.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/sha256.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "4d593d33fd5362d3e4f26c53e7e626322da27e2f9e4f3cb947ffefb58080b678"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/tasn_dec.c.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/src/tasn_dec.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/tasn_dec.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "2940ab1a64694b5f798dfc36aafa8c99cad141f2efaeb99e4bad654c18660301"
+    },
+    {
+      "file": "src/3rd party/crypto/openssl/src/tasn_enc.c.notice-2.txt",
+      "source": "src/3rd party/crypto/openssl/src/tasn_enc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/src/3rd%20party/crypto/openssl/src/tasn_enc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "adbc9816fe24a96af9ca051b4bc94fd0bfc92c76d3f236976d65db461ee2c73d"
+    },
+    {
+      "file": "sdk/include/jpeg/ansi2knr.c.notice-2.txt",
+      "source": "sdk/include/jpeg/ansi2knr.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/jpeg/ansi2knr.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "5cbf33b5023460746f0029b4cc8ccc0cb14d2890f87a7c683de16833f7ac94a7"
+    },
+    {
+      "file": "sdk/include/jpeg/ansi2knr.c.notice-3.txt",
+      "source": "sdk/include/jpeg/ansi2knr.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/jpeg/ansi2knr.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "34c742fcd6ddc36e6df461563ac8baf60f437f6c8c2bbc39a39693d17b352311"
+    },
+    {
+      "file": "sdk/include/jpeg/rdcolmap.c.notice-3.txt",
+      "source": "sdk/include/jpeg/rdcolmap.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/jpeg/rdcolmap.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "cb3a28a969e6e4727746c612cae5b26010a6d2626fa5f2c02629f4e061e01739"
+    },
+    {
+      "file": "sdk/include/jpeg/wrgif.c.notice-1.txt",
+      "source": "sdk/include/jpeg/wrgif.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/jpeg/wrgif.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "ad908549799a3e0846a4a9180688969a820973a9ca814f43442dd8c019ba7f21"
+    },
+    {
+      "file": "sdk/include/nvapi/nvapi.h.notice-0.txt",
+      "source": "sdk/include/nvapi/nvapi.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/nvapi/nvapi.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "3157d7b67d8fcb439952f4583b7ffd13f35cf29f6c1ae41600601d4cbb38c8c0"
+    },
+    {
+      "file": "sdk/include/nvapi/NvApiDriverSettings.c.notice-0.txt",
+      "source": "sdk/include/nvapi/NvApiDriverSettings.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/nvapi/NvApiDriverSettings.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "34985c85d697ce8b53f3d4ba637a152e2c0d8e7680615d50ec0cd781259fb205"
+    },
+    {
+      "file": "sdk/include/ogg/ogg.h.notice-0.txt",
+      "source": "sdk/include/ogg/ogg.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/ogg/ogg.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2c9589b7e8b8c895f13f28de69f26f2af5e18022c582a3cd81cdac16bab72e43"
+    },
+    {
+      "file": "sdk/include/ogg/os_types.h.notice-0.txt",
+      "source": "sdk/include/ogg/os_types.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/ogg/os_types.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "c375f934639857935268a6b0d13af1784d77302af934de7d00bf37405b060f29"
+    },
+    {
+      "file": "sdk/include/theora/codec.h.notice-0.txt",
+      "source": "sdk/include/theora/codec.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/codec.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "fc826bb20a77903898f30d4513fd2465bd3bc208049696daad539d3849450521"
+    },
+    {
+      "file": "sdk/include/theora/theora.h.notice-0.txt",
+      "source": "sdk/include/theora/theora.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/theora.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "66e4cf96fbb7426a11ad9b798a6ad2b80f5922c622c2797cab395e97bf5029bc"
+    },
+    {
+      "file": "sdk/include/vorbis/codec.h.notice-0.txt",
+      "source": "sdk/include/vorbis/codec.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/codec.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "387a20c1dd4f6805d735429d2937015a6e73617b0c5d9fe6de06fa72f2297f8a"
+    },
+    {
+      "file": "sdk/include/vorbis/vorbisenc.h.notice-0.txt",
+      "source": "sdk/include/vorbis/vorbisenc.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/vorbisenc.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "b07076762e33a3e64e3bd332ab8db977c20c22766ba9a2e14cede6d60524896c"
+    },
+    {
+      "file": "sdk/include/vorbis/vorbisfile.h.notice-0.txt",
+      "source": "sdk/include/vorbis/vorbisfile.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/vorbisfile.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "fc31d3eba23c205cedecf5eb077d0226c8e5a7432234e4c688977da64ca355f7"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/analysis.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/analysis.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/analysis.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "9ebc83df6f8be1ee0451cce286cf90830856476184c323d726cfdf3e8e9525f8"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/backends.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/backends.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/backends.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "1a6f24a41aac5d5f0707929424baa686de9193624fac3027d1d32cfdf70aae02"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/barkmel.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/barkmel.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/barkmel.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "7626856ea317604e91e0fc81e1a62a78101a7b4acc2cfa960097939549380f7e"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/bitrate.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/bitrate.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/bitrate.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "64742b28c59d9e4fc315dd244276f11125d317e14d44bb9a20322117f302d7ac"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/bitrate.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/bitrate.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/bitrate.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "5d43314c5c6ec596099a409ab90994513a19e6c173bd1a7ddaf5bd3f44aaedc6"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/block.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/block.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/block.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "dc7eccc9754ea455b8f5cc9ca5ea29477f35ab281bafe6d7093ebb2ee6e29edb"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/codebook.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/codebook.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/codebook.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "2e4a5e69dede292823694eeb644ac0ca20a11aa55e72960f8cdd0632262f1334"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/codebook.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/codebook.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/codebook.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "7601a0f8b26c617046eb6bea7534e3646f47da8e9559bfc137a3a872a0b12528"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/codec_internal.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/codec_internal.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/codec_internal.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "a72cb653580511ae08973a60ea007c8a6f4fc2e9853b0da1cb94f33076c29977"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/envelope.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/envelope.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/envelope.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "763c3c8256c00756cabc7809475852bc71cb599a72cff97a69ee64eedec93a91"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/envelope.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/envelope.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/envelope.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "149934bdcacf822d2c6e8ac6fb3eba64c54b7bd343772e8a7103206f5027470d"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/floor0.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/floor0.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/floor0.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "227ba28242b8f8c852b6366110384a4f1a9cd11a9d3150a34073d3182cd935c0"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/floor1.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/floor1.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/floor1.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "3ae190f5048274d97664d6dfd72d565077707ccd2e9805b85ebce74535038747"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/highlevel.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/highlevel.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/highlevel.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "9a51ffa2384fccc075c1b7e878eebaa48256bc21a096401192acfc2d2f85140b"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/info.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/info.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/info.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "280e0a06bd332384fc6f290ae242f00f7c03619c7864b44d109906ecc8ad0155"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lookup.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lookup.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lookup.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "b7c7ed9eb28a6c98c752162d896aec12cf6742e594c993823ba21a6500831038"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lookup.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lookup.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lookup.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "829df6f7497884966fe9e60c1ad875fe40973b86d58ee0dfcd6253dd37d942da"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lookup_data.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lookup_data.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lookup_data.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "cac5ef1897f4bdbc271af2cd8dd08dd9d8f9f88cf8ea6e0ed9afc0fa5f3e8645"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lpc.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lpc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lpc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "67bb8fafc346cbe3d33e6f3459020661af70381ee40fd7a43412122c5f677516"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lpc.c.notice-1.txt",
+      "source": "sdk/include/vorbis/lib/lpc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lpc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "5b4850c53c3a1d5459f521be485a89114a19615859a933c3b83f59a611478849"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lpc.c.notice-3.txt",
+      "source": "sdk/include/vorbis/lib/lpc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lpc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "c9441666db988c573742c9a42f0a9970cf73728495fc7d6284c6f849c5212bbb"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lpc.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lpc.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lpc.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "812e32b27fcf3dc0e89da499a3a605e8cf1ebb04d8346e8581c3c9b129f8cae4"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lsp.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lsp.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lsp.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "0b144c9d5969fcb153c791ae152c947de17fe79b60bbddf045325c48c3cfc0b4"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/lsp.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/lsp.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/lsp.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "f5c9198f3c98afcc49730ca33062bec13db5400f5f814bab1a24a2f30bb3a34e"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/mapping0.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/mapping0.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/mapping0.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "a6c75300970f9938709ca6d4d0f578b5aceffd9191ac804a6e570b67aa2b83a9"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/masking.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/masking.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/masking.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "3cebb9822c133dff1ac620b58e36a41fc6c35a5eee5f8b4af17c6769cf4ce06b"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/mdct.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/mdct.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/mdct.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "f266bc4fac2c833480682b8fc1a17b0bf3081a4e949e5ac12fbbe8f8462e5b4e"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/mdct.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/mdct.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/mdct.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "a3f740d262b3f74540d272dc731bbded207b8069c5e38c427e646705d1d20cc6"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/misc.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/misc.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/misc.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "400790456af2d1de5f7c18d7b010ac74df6c490036ff3f1bf19e46f96c0d2056"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/os.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/os.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/os.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "1d884240b86a19454da7b1052094e7b9d0b79a7a09c7af2996102419c7af5583"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/psy.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/psy.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/psy.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "7c3f732351eb0459be0c46aea1e0108bc46731a60739231e146249bc865d0f68"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/psy.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/psy.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/psy.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "b62a148a1cb42d305e691bd308df4750ab8bae7acc46db176f62d0aed91c7ff0"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/psytune.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/psytune.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/psytune.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "6f17090d833f3eae01f2d6131f288424d32251ca9081dee5d293629d0bbe6572"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/registry.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/registry.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/registry.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "5897b5a28a40b832c4216a3a30a51eb3fe8253611f3188953d2d59209c0565bf"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/registry.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/registry.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/registry.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "89ce3eee081c2bf2e4df51d7931877906e2f5044ae1bd492d944366f71c0cf80"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/res0.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/res0.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/res0.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "7679e73a87155e5090a928a775b79e939d4bf83d67cb63a76084dcf0e902fb25"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/scales.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/scales.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/scales.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "bc72b033a351525259019e0124daae1377a785cc6fb9250f980975c99f3fe708"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/sharedbook.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/sharedbook.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/sharedbook.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "ca5e8a7e237ac82b622b3bb6f60070aeee7c20ac6eec21e2263de33f5b3fa7c7"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/smallft.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/smallft.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/smallft.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "ff682aea040a80e967b1122ed4440aa64e33e2a552f2cdeb456f7be830d22d37"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/smallft.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/smallft.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/smallft.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "34e0ad8ef5862f2dc3396e6360816a9167a4fb5c29de3e95c53f51a8613af031"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/synthesis.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/synthesis.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/synthesis.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "ec2b42841d976350334c77fc78c097fa7eb2b0718fcece47dc112a441bcf9ca0"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/vorbisenc.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/vorbisenc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/vorbisenc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "8cf80bc64e818270302fdffe0e43d01af1c323383a1837d8520f109b3c1ffba1"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/vorbisfile.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/vorbisfile.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/vorbisfile.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "e210519f3e99f11c0e501d08e22a0bba3ed9fff7b29b4c2f946b5eb4558dace6"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/window.c.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/window.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/window.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "04cc6af9a6cc87c115552adc43c62237431ca298ef05165405582b7048eba841"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/window.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/window.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/window.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2a5c802d714b488d70dd7b07904f5506c81c21c4013e0e635dcef84395e703d9"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/floor_all.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/floor_all.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/floor_all.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "955a79cb9c2f679eb858263b30b81ba0ced36c32508a54f03ce07cecea2dff4b"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/psych_11.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/psych_11.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/psych_11.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "2a1e8c70468e2b567aabeb859676d63800347eb479445f628c1e658c75e76d51"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/psych_16.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/psych_16.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/psych_16.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "5ac7ce035df612f4a8fe399a4b32f52a47811f6dbd2f121c60c7ddf386afe286"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/psych_44.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/psych_44.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/psych_44.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "17d36628b6f11b114a5b1825e798615b1f2c98d3672965aa41938ca98865ccc3"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/psych_8.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/psych_8.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/psych_8.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "f342fb18f53f1f773c11e976742a4e70ebf46e8d7d16fc90b36beab736272259"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/residue_16.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/residue_16.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/residue_16.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "f26e6ca115e874d727955097accc43ec105b608ba95335982d15e12843da89c8"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/residue_44.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/residue_44.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/residue_44.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "1d294535387c59f5cb61c9cd65b017bc1e12ea316c13b1624da56c31f3adf960"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/residue_44u.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/residue_44u.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/residue_44u.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "4b4ce37de91d0817fc498bb6af9d18d7e72354d6ad5830ee357a0d7554ff2889"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/residue_8.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/residue_8.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/residue_8.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "02c27b619fc9acf49d4809970a56cd8b2ac690f1878180c45c91d8ad0ab49744"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_11.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_11.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_11.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "a65fe1c0c45a52511f2a0a92288b029c6894eaacf18c91b69736d619941b740f"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_16.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_16.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_16.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "a80b014fb6ed605dd4c47c93244cff1761997f41f7fc9f19f505f7d632c23bb7"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_22.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_22.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_22.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "3f57892abfe0f678458d897ffcc53109a13d63e314885f64b666eaf79254f115"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_32.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_32.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_32.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "bf1d80e6ab5d60cdfb3e2cff181f002c12ee26403b3fdc23264b0ca6dfbf834d"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_44.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_44.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_44.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "067b68d6f9755415effc5ba9fcd05cedc2679735f8b5704efbcc265dfb9bac76"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_44u.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_44u.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_44u.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "69e42abdac397b72b848f38116dc1c4a9fc0cf410fa35d21d9fe9f7bc016a9fd"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_8.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_8.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_8.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "13d739c797c9334467c99fe563154db44c0806c67f0332c1363a9509ab1491b6"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/modes/setup_X.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/modes/setup_X.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/modes/setup_X.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "58954e1f5798e514858180c37a2b8532b16d4c6ad77aca3d3ad739f539eb345a"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/books/coupled/res_books_stereo.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/books/coupled/res_books_stereo.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/books/coupled/res_books_stereo.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "6780d0142c3aa82d219bbdf4292e420b0b2eb9844eb4e8f2dfbc7604cc946d65"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/books/floor/floor_books.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/books/floor/floor_books.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/books/floor/floor_books.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "562e4b22b924e4e17462e213e73e7ad7ae4e8d18eec214b5a5c415464e0b757a"
+    },
+    {
+      "file": "sdk/include/vorbis/lib/books/uncoupled/res_books_uncoupled.h.notice-0.txt",
+      "source": "sdk/include/vorbis/lib/books/uncoupled/res_books_uncoupled.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/vorbis/lib/books/uncoupled/res_books_uncoupled.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "f8e08aa7e8d062fd7cf7fcfdb1799f37c19c463ff0eab90e2791af149aada416"
+    },
+    {
+      "file": "sdk/include/theora/lib/analyze.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/analyze.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/analyze.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "2577ad880c0b8edca4a1ff60cbc27cad27bca15081ecdf350325ba39272ce100"
+    },
+    {
+      "file": "sdk/include/theora/lib/apiwrapper.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/apiwrapper.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/apiwrapper.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "cc86b17ec336562b8a221753b86108dfe4cbd854ca568f0c51e8552580e63654"
+    },
+    {
+      "file": "sdk/include/theora/lib/apiwrapper.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/apiwrapper.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/apiwrapper.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "36fcdc156ea9036102fecef0306c911fec79fbef94cbeba13a48dfc89ff9d54d"
+    },
+    {
+      "file": "sdk/include/theora/lib/bitpack.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/bitpack.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/bitpack.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "dca678e581e5578b915f46d91f5b0ace9545c1906c62db25460553c2e8636e45"
+    },
+    {
+      "file": "sdk/include/theora/lib/bitpack.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/bitpack.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/bitpack.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "13596c2aaaf4f9aa02a2aef54f60b350233ef7f9d1777a190c5a9e66e017a945"
+    },
+    {
+      "file": "sdk/include/theora/lib/cpu.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/cpu.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/cpu.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "f72f3687fa1bc636d67ce3fa5b07f4b901884495c32be55411915a2506e694b8"
+    },
+    {
+      "file": "sdk/include/theora/lib/cpu.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/cpu.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/cpu.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "c8d83a1ff9d296a930cd8941339d74420eb22dceeb408152e4f8fb2e38e1b1db"
+    },
+    {
+      "file": "sdk/include/theora/lib/dct.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/dct.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/dct.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "6a29c01bc1e50cab38caaa533d0f68d7454c5996f65ce8e635e263525875a546"
+    },
+    {
+      "file": "sdk/include/theora/lib/decapiwrapper.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/decapiwrapper.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/decapiwrapper.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "cbce5ff9153c9f07d81bd0d6527df2d14a188d17f0e1f31ae78f5790d8a19c3c"
+    },
+    {
+      "file": "sdk/include/theora/lib/decinfo.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/decinfo.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/decinfo.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "21d7b7d1032477813e76b8ae285a12b18feb9b5446ff8c26d0b4f6b97c13fcb0"
+    },
+    {
+      "file": "sdk/include/theora/lib/decint.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/decint.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/decint.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "8ddee0fb140d2d9f9fd863fb710987f92f9b81ca6f2b529dbfae3d7d51bcc365"
+    },
+    {
+      "file": "sdk/include/theora/lib/decode.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/decode.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/decode.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "cfee018bb76d4fb5b468f3852e29221832dd45a6249dbf5302e1d18a32357e1a"
+    },
+    {
+      "file": "sdk/include/theora/lib/dequant.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/dequant.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/dequant.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "fae863dcdf3ac1adec7cde33a64bdd03745885b24e0e106e92f4db6dec3360ee"
+    },
+    {
+      "file": "sdk/include/theora/lib/dequant.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/dequant.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/dequant.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "17cf6261d70dcb63a6d930610b31d22105638901d19db3da771fc687b2a75ea3"
+    },
+    {
+      "file": "sdk/include/theora/lib/encfrag.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/encfrag.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/encfrag.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "7a834a5e5447c61831e1879c4c2e0607f1e0506df1c290e792da8336cf3c7597"
+    },
+    {
+      "file": "sdk/include/theora/lib/encint.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/encint.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/encint.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "fb80dc1ad990ea6ad6f492bbcc00e0ffc308224a183771c369bac876033e125c"
+    },
+    {
+      "file": "sdk/include/theora/lib/encode.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/encode.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/encode.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "f1f37cab8e2ce698e07b2d6b4253eb984cf6888c94a99d6d5b6d25df5af3d33c"
+    },
+    {
+      "file": "sdk/include/theora/lib/encoder_disabled.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/encoder_disabled.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/encoder_disabled.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "c4ba1583afec58bcf963b05b814d5eb54e57283b5c1c7b195c7000bea09d6743"
+    },
+    {
+      "file": "sdk/include/theora/lib/enquant.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/enquant.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/enquant.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "aab3494d0710f1bf20362a3d6861a6299551bca8f8edbaad64be4c0137afb54c"
+    },
+    {
+      "file": "sdk/include/theora/lib/fdct.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/fdct.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/fdct.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "6de9e489c5d7a22835019b0f126ca54f1b1542a344bc43125b7e591dc1e7c81d"
+    },
+    {
+      "file": "sdk/include/theora/lib/fragment.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/fragment.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/fragment.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "343eec5a71a1e31c683be8a666cf523aa4e52c48fb5e6dd5af303e13569344ed"
+    },
+    {
+      "file": "sdk/include/theora/lib/huffdec.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/huffdec.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/huffdec.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "f567b5816743f07a8e6d672436389387814ce6bbedf5d4030b83144aa3604752"
+    },
+    {
+      "file": "sdk/include/theora/lib/huffdec.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/huffdec.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/huffdec.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "61c72e9804aebe6f5cb2ae6281024823d77078250f6c332ad918a604634b6bf2"
+    },
+    {
+      "file": "sdk/include/theora/lib/huffman.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/huffman.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/huffman.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "b3d756935948fcebfc767656d14765b70e154f9f3eb18afbb3d7b803575c9cc4"
+    },
+    {
+      "file": "sdk/include/theora/lib/idct.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/idct.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/idct.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "d9a6b1709600ddece87532ed6f8445ef9dfa220ac41606931f869f9fc8c8b0f2"
+    },
+    {
+      "file": "sdk/include/theora/lib/info.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/info.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/info.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "0441d1ca2b550859f90cb5b0ff35502e56111c7f433a6d2fcd73c2c763517545"
+    },
+    {
+      "file": "sdk/include/theora/lib/internal.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/internal.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/internal.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "286408fae981961caa842774fe1d8134e8746b26737eb056c198f58dffdbd291"
+    },
+    {
+      "file": "sdk/include/theora/lib/internal.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/internal.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/internal.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "c5bc44dccc5e57b7eb0ffef5ba1afa75302281226bcdaca9f92c9546accbe88d"
+    },
+    {
+      "file": "sdk/include/theora/lib/mcenc.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/mcenc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/mcenc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "d2358d548f376c7e9773c457779c7b2a20886bd0b0abd64f01c75c3aa917e07a"
+    },
+    {
+      "file": "sdk/include/theora/lib/ocintrin.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/ocintrin.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/ocintrin.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "01187fb93649d2f3d5b1ffb59f62aa6dc7a04d0b5aec2e765f2d554a4f8c7bec"
+    },
+    {
+      "file": "sdk/include/theora/lib/quant.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/quant.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/quant.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "72f1da9f16bcee430bc9b1fdf5ebf9a496a25400784ebe2ddb4bcad8c8671498"
+    },
+    {
+      "file": "sdk/include/theora/lib/quant.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/quant.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/quant.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "99040bac74d84f87f84e6fcff7249cbbd2fe04c6740edf8d629a08f84be68879"
+    },
+    {
+      "file": "sdk/include/theora/lib/rate.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/rate.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/rate.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "5ddb35ef87c3ba060a76f8d04b5a67294b2ab997482dbcc41548a89269f4e344"
+    },
+    {
+      "file": "sdk/include/theora/lib/state.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/state.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/state.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "6f1024edb20eba041d7d1649a05621b2dd184f1d92a021313bc2bfa65872c9a9"
+    },
+    {
+      "file": "sdk/include/theora/lib/tokenize.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/tokenize.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/tokenize.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "6ab4884a2afad2862c8a5c6e4f9d82081498b0ef3a89edb8f237bcc86f418883"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/mmxencfrag.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/mmxencfrag.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/mmxencfrag.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "a41871e038f8c299db61eb10b18c0eeb5a8bc3bada1bdf659188c5031700b453"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/mmxfdct.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/mmxfdct.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/mmxfdct.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "120af94241534165297a07d6b1c7dadcc7eec83864f2c191c208fee69343a1f7"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/mmxfrag.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/mmxfrag.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/mmxfrag.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "19087e3590f4e9c919ddc594a7d17bae31b994211a8bb9af9adf1ee817d182ba"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/mmxidct.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/mmxidct.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/mmxidct.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "154ba13296d2afbe03d7b0bed2c647a9390c08eda3661d84c130a0715dfd35dc"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/mmxstate.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/mmxstate.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/mmxstate.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "fa7db5314490a56101f37287f66f83875057aa9bcae6e8c37cfc8bac755ee9af"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/x86enc.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/x86enc.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/x86enc.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "651617fface90bbe2df4d81911bfac1ebbc30202a19212b2ec4a9c94ea75273b"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/x86enc.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/x86enc.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/x86enc.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "ad8b284a3251d4c9ce72cc6c184fc2aae0d0810c4e48cfa232ffd3d22f9094ce"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/x86int.h.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/x86int.h",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/x86int.h",
+      "kind": "verbatim source comment notice",
+      "sha256": "8b85a528e258aeb6243cae0be63122f8513795a6971e32448c91292a9e077906"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86/x86state.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86/x86state.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86/x86state.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "0b0dd1ce1fe441cc615bb55ed27c288841722cb13aa730dc50a0fd6d31ac977a"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86_vc/mmxfrag.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86_vc/mmxfrag.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86_vc/mmxfrag.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "240f9610e549759a599498c914c8edfcad804bf692e9ef326f21fac13f77a394"
+    },
+    {
+      "file": "sdk/include/theora/lib/x86_vc/mmxstate.c.notice-0.txt",
+      "source": "sdk/include/theora/lib/x86_vc/mmxstate.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/theora/lib/x86_vc/mmxstate.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "acf1b0d18aa144bcf6e1e5e9e91c97dfe91bd8e1d39aa2c9041ec99717d61093"
+    },
+    {
+      "file": "sdk/include/ogg/src/bitwise.c.notice-0.txt",
+      "source": "sdk/include/ogg/src/bitwise.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/ogg/src/bitwise.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "d9e4d6ce861087ed5f57049bb6680c314a855a494f8faff722984a2612a90dec"
+    },
+    {
+      "file": "sdk/include/ogg/src/framing.c.notice-0.txt",
+      "source": "sdk/include/ogg/src/framing.c",
+      "url": "https://github.com/themrdemonized/xray-monolith/blob/707ca7680f38ef7aba11b311946ccd39de1f797a/sdk/include/ogg/src/framing.c",
+      "kind": "verbatim source comment notice",
+      "sha256": "daf094f9371fe5cbd778aeda79de2a717dc2cebca5bf26a3da52f2143236e027"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "black_signal_profile.h"
 #include "igame_level.h"
 #include "igame_persistent.h"
 
@@ -92,6 +93,7 @@ static void __stdcall build_callback(Fvector* V, int Vcnt, CDB::TRI* T, int Tcnt
 xrCriticalSection lloadcs;
 bool IGame_Level::Load(u32 dwNum)
 {
+	black_signal::ProfileSpan bs_span("level_load");
 	PROF_EVENT("IGame_Level::Load", PROF_CAT(Scene));
 	xrCriticalSectionGuard guard(&lloadcs);
 	if (bReady) return TRUE;

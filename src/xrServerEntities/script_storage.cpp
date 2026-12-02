@@ -15,6 +15,37 @@
 #include <set>
 #include <sstream>
 #include <regex>
+#include "black_signal_script_cache_api.h"
+#include "black_signal_unlocalize_regex.h"
+#include <atomic>
+#include "../xrEngine/black_signal_profile.h"
+
+namespace
+{
+std::atomic<unsigned long long> black_signal_script_files{0};
+bool black_signal_script_cache_enabled()
+{
+	static const bool enabled = black_signal::script_cache_switch_requested(Core.Params);
+	return enabled;
+}
+int black_signal_load_script(lua_State* state, const char* source, size_t size, const char* name)
+{
+	if (!black_signal_script_cache_enabled()) return luaL_loadbuffer(state, source, size, name);
+	return black_signal::load_script_cached(state, source, size, name);
+}
+void black_signal_report_script_cache()
+{
+	if (!black_signal_script_cache_enabled()) return;
+	static std::atomic<unsigned long long> generation{0};
+	const auto stats = black_signal::script_cache_snapshot();
+	Msg("[BlackSignal] script-cache reinit=%llu requests_total=%llu hits_total=%llu fallback_total=%llu dump_failures_total=%llu entries=%llu payload_bytes=%llu source_us_total=%llu bytecode_us_total=%llu files_total=%llu",
+		++generation, (unsigned long long)stats.requests, (unsigned long long)stats.hits,
+		(unsigned long long)stats.fallbacks, (unsigned long long)stats.dump_failures,
+		(unsigned long long)stats.entries, (unsigned long long)stats.payload_bytes,
+		(unsigned long long)stats.source_us, (unsigned long long)stats.bytecode_us,
+		black_signal_script_files.load());
+}
+}
 
 #if !defined(DEBUG) && defined(USE_LUAJIT_ONE)
 #	include "opt.lua.h"
@@ -389,6 +420,8 @@ BOOL lua_use_functor_cache = FALSE;
 
 void CScriptStorage::reinit()
 {
+	black_signal::ProfileSpan profile_span("lua_reinit");
+	black_signal_report_script_cache();
 	if (m_virtual_machine)
 		lua_close(m_virtual_machine);
 	
@@ -760,7 +793,7 @@ bool CScriptStorage::load_buffer(lua_State* L, LPCSTR caBuffer, size_t tSize, LP
 		xr_strcpy(script, total_size, insert);
 		CopyMemory(script + str_len, caBuffer, u32(tSize));
 
-		l_iErrorCode = luaL_loadbuffer(L, script, tSize + str_len, caScriptName);
+		l_iErrorCode = black_signal_load_script(L, script, tSize + str_len, caScriptName);
 
 		if (dynamic_allocation)
 			xr_free(script);
@@ -769,7 +802,7 @@ bool CScriptStorage::load_buffer(lua_State* L, LPCSTR caBuffer, size_t tSize, LP
 	{
 		//		try
 		{
-			l_iErrorCode = luaL_loadbuffer(L, caBuffer, tSize, caScriptName);
+			l_iErrorCode = black_signal_load_script(L, caBuffer, tSize, caScriptName);
 		}
 		//		catch(...) {
 		//			l_iErrorCode= LUA_ERRSYNTAX;
@@ -820,6 +853,7 @@ static bool unlocalRegex(xr_set<xr_string>& unlocals, xr_string& s, const std::r
 
 bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 {
+	if (black_signal_script_cache_enabled()) ++black_signal_script_files;
 	if (!unlocalizerPassed) {
 		auto file_list = FS.file_list_open("$game_config$", "unlocalizers\\", FS_RootOnly | FS_ListFiles);
 		if (!file_list) {
@@ -892,6 +926,7 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 	xr_string loweredNameSpaceName = caNameSpaceName;
 	loweredNameSpaceName = loweredNameSpaceName.ToLowerCase();
 	if (unlocalizers.find(loweredNameSpaceName) != unlocalizers.end()) {
+		black_signal::ProfileSpan unlocalize_span("script_unlocalize");
 		Msg("found script %s in unlocalizers data", caNameSpaceName);
 
 		// Get contents of the script file and split by lines
@@ -912,6 +947,7 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 
 		// Iterate lines and unlocalize variables
 		auto& unlocals = unlocalizers[loweredNameSpaceName];
+		const black_signal::UnlocalizeRegex patterns;
 
 		/*for (auto& u : unlocals) {
 			Msg("%s", u);
@@ -926,11 +962,8 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 				continue;
 			}
 
-			std::regex pattern;
-
 			//local function x(a,b,c)
-			pattern = std::regex(R"((^local)([\t ]+)(function)([\t ]+)([_a-zA-Z].*)([\t ]*)(\(.*$))");
-			if (unlocalRegex(unlocals, s, pattern, 5, "$3$4$5$6$7")) {
+			if (unlocalRegex(unlocals, s, patterns.function, 5, "$3$4$5$6$7")) {
 				unlocalPerformed = true;
 				continue;
 			}
@@ -939,18 +972,16 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 			//local a
 			//local a,b,c = ... (if one of a,b,c is in unlocalizers list - all of them will be unlocalized)
 			//local x; local y; - unsupported yet
-			pattern = std::regex(R"((^local)([\t ]+)(.*))");
-			if (std::regex_match(s, pattern)) {
+			if (std::regex_match(s, patterns.variable)) {
 				std::smatch match;
-				std::regex_search(s, match, pattern);
+				std::regex_search(s, match, patterns.variable);
 				xr_string m = std::string(match[3]).c_str();
 
 				// strip comments
-				std::regex r = std::regex(R"((.*)--.*)");
-				if (std::regex_match(m, r)) {
+				if (std::regex_match(m, patterns.comment)) {
 					//Msg("found comments\n");
 					std::smatch noncomments;
-					std::regex_search(m, noncomments, r);
+					std::regex_search(m, noncomments, patterns.comment);
 					m = std::string(noncomments[1]).c_str();
 				}
 
@@ -963,15 +994,14 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
 					if (unlocals.find(v) != unlocals.end()) {
 						unlocalPerformed = true;
 						Msg("found variable %s to unlocal", v.c_str());
-						s = std::regex_replace(s, pattern, "$3");
+							s = std::regex_replace(s, patterns.variable, "$3");
 						if (!hasValue) {
 
 							// strip comments
-							std::regex r = std::regex(R"((.*)(--.*))");
-							if (std::regex_match(s, r)) {
+								if (std::regex_match(s, patterns.missing_value_comment)) {
 								//Msg("found comments\n");
 								std::smatch noncomments;
-								std::regex_search(s, noncomments, r);
+									std::regex_search(s, noncomments, patterns.missing_value_comment);
 								s = xr_string((std::string(noncomments[1]) + "= nil " + std::string(noncomments[2])).c_str());
 							} else {
 								s += " = nil";

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../xrEngine/black_signal_profile.h"
 
 #include "xr_area.h"
 #include "../xrengine/xr_object.h"
@@ -89,6 +90,7 @@ void CObjectSpace::Load(CDB::build_callback build_callback)
 
 void CObjectSpace::Load(LPCSTR path, LPCSTR fname, CDB::build_callback build_callback)
 {
+	black_signal::ProfileSpan bs_span("cform_open_and_build");
 #ifdef USE_ARENA_ALLOCATOR
 	Msg( "CObjectSpace::Load, g_collision_allocator.get_allocated_size() - %d", int(g_collision_allocator.get_allocated_size()/1024.0/1024) );
 #endif // #ifdef USE_ARENA_ALLOCATOR

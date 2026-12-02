@@ -1,0 +1,104 @@
+Black Signal opt-in Lua compilation cache (2026-12-02)
+
+Enable only in the isolated test launch with -bs_script_cache. This switch is
+read once from Core.Params. Normal launches call the original luaL_loadbuffer.
+Only CScriptStorage::load_buffer's two compile paths use the cache. Reading
+effective script files, unlocalization, namespace prelude generation, execution,
+VM destruction/creation, callbacks, saved state and module globals are unchanged.
+This feature does not implement hot/seamless transfer or persist any Lua state.
+
+Provenance
+Adapted from the user's earlier SeamlessZone prototype: inert byte storage,
+bounded dump writer and source-validated bytecode loading. Live-world transfer,
+source rewrites and gameplay workarounds are not included. Upstream attributions
+and license remain applicable. Local workspace locations are intentionally omitted.
+
+Contracts
+- Cache key is exact chunk/debug name and full byte-for-byte compilation input,
+  including the generated namespace prelude and any unlocalizer changes.
+- Source is still read through the current FS/MO2 winner every time. Changed
+  source of equal length is a miss; no timestamps or hashes substitute equality.
+- Stored objects are strings/vectors only. luaL_loadbuffer creates a fresh
+  function in the destination VM; there are no registry references/upvalues/
+  userdata/global tables/pointers carried across VM resets.
+- Failed cached bytecode load restores the prior stack top, removes the entry,
+  and uses source compilation. Syntax errors retain normal status/error stack.
+- Dump/writer/cache allocation failures cannot replace successful compilation
+  with an error. Cache storage, mutex RAII and catches live in the standalone
+  black_signal_script_cache.cpp, which includes only standard C++/Lua headers.
+  Both xrGame project variants compile this one new file with /EHsc and no PCH.
+  script_storage.cpp keeps its original /EH- and shared PCH. A declaration-only
+  API/POD snapshot boundary contains all exceptions and leaves xrCore's explicit
+  prohibition on exceptions intact. Full project build verifies integration.
+- Logical retained payload cap: 64 MiB total name+source+bytecode, max4096 entries,
+  source<=4 MiB, bytecode<=8 MiB, name<=1024. LRU eviction. Map/vector allocation
+  overhead and transient copies/dump buffers are additional; not a hard RSS cap.
+- Shared cache is mutex-protected. Lua states remain owned by their callers.
+
+Metrics
+Each reinit prints cumulative request/hit/fallback/dump-failure/file counts,
+retained entries/payload and source-compilation/bytecode-deserialization times.
+Times exclude cache lookups/dumping/insertion and script execution/file I/O;
+do not sum them to predict transition speed. -bs_load_profile additionally emits
+the inclusive lua_reinit span via the common profiler helper. Reinit is not the
+whole script loading process, and the final cycle is reported on a later reset.
+
+Native tests (real built engine LuaJIT library, not a Lua mock)
+In x64 Native Tools Command Prompt, repository root:
+cl /nologo /std:c++17 /O2 /MD /EHsc /I"src\3rd party\luajit-2\src" /Fe:tests\black_signal\script_cache_lua_test.exe /Fo:tests\black_signal\ tests\black_signal\script_cache_lua_test.cpp src\xrServerEntities\black_signal_script_cache.cpp _build\_game\bin_dbg\x64\Release-AVX\lua51.lib /link /LTCG
+tests\black_signal\script_cache_lua_test.exe [script-file ...]
+PASS: same/fresh VM isolation, exact equal-length source/name changes, namespace
+prelude change, first and repeated execution, debug source name, stack sentinel,
+syntax errors, injected dump failure, invalid-bytecode fallback, bounded writer,
+LRU/byte cap/4096 entry cap, independent concurrent VMs sharing the cache.
+One-shot std::bad_alloc injection also passed: a bytecode-copy failure while
+get holds its mutex falls back without deadlock; a map-node allocation failure
+while put holds its mutex preserves byte accounting and permits the next put.
+These are real native C++ exception/unwind tests compiled with /EHsc.
+The test links the actual isolated cache CPP and also checks its public API:
+fresh-VM behavior, stack, allocation-failure fallback and POD metrics snapshot.
+Optional files are compiled only, never executed by the benchmark.
+
+Measured compile-only example, 200 iterations with cache prewarmed:
+File                              source bytes   direct ms  cache ms
+grok_actor_damage_balancer.script         33566       44.883     1.817
+lam2.script                              23905       27.044     1.144
+perk_based_artefacts.script              159750      303.390    13.632
+Fixtures were read from Black Signal - Core and Fixes/gamedata/scripts; tests
+do not modify them. These are isolated compiler/deserializer timings, not
+transition measurements or promises of FPS/load-time gain. The synthetic
+12KiB repeated-arithmetic chunk shows ~100x because LuaJIT folds constants;
+it must not be used as representative gameplay evidence.
+
+Remaining integration checks
+Root task owns complete engine build and isolated A/B gameplay validation:
+same executable, flag off/on, same save, repeated transitions, memory growth,
+script errors, game/script cache stats and all Black Signal gameplay contracts.
+No active MO2 profile, game binary, save or runtime script was changed here.
+
+0.3-dev: unlocalizer regex construction
+The first candidate smoke showed phase1=14.748s, containing 1.959s prefetch and
+the Lua restart/start-game callbacks before CALifeUpdateManager::load. About
+60 affected unlocalizer modules were logged in this interval. Source inspection
+found two constant regex constructions per nonempty line, plus comment patterns.
+black_signal_unlocalize_regex.h now constructs all four original patterns once
+per affected do_file invocation. Grammar, flags, capture groups, greedy comments,
+unlocals lookup, replacements and existing formatting behavior are unchanged.
+No transformed text or globals are cached. Invocation-local const patterns avoid
+shared mutable regex state or global/static initialization changes. Allocation
+and invalid-regex exception behavior remain upstream; no new catches or /EH mode
+are introduced in script_storage.cpp. unlocalRegex already has a final false
+return for matching-but-unselected identifiers; no undefined return was found.
+script_unlocalize named spans include actual parsing/rewriting for later game
+measurement. They are nested work, not an additive whole-transition total.
+
+Test command (x64 developer prompt):
+cl /nologo /std:c++17 /O2 /MD /EHsc /Fe:tests\black_signal\unlocalize_regex_test.exe /Fo:tests\black_signal\unlocalize_regex_test.obj tests\black_signal\unlocalize_regex_test.cpp
+tests\black_signal\unlocalize_regex_test.exe [script-file ...]
+Differential checks use the production pattern header against original patterns,
+comparing match/search/captures/replacements on edge cases and every fixture line.
+Benchmark models regex work, NOT the entire engine unlocalizer. Three invocations:
+perk_based_artefacts.script 4850 lines: 39.342ms -> 1.623ms
+liz_fdda_redone_body_search.script 326 lines: 2.695ms -> 0.146ms
+The ~12.6ms per-perk-script saving is not evidence that whole transitions save
+seconds. Gameplay A/B and named span totals are still required.

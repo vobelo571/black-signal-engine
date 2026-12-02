@@ -46,3 +46,9 @@ compressor/mod/
 *~
 
 __pycache__/
+
+# Black Signal local build / setup output
+/installer/build*/
+/artifacts/
+/installer/*.zip
+/installer/*.exe

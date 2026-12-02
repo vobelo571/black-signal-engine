@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "black_signal_profile.h"
 #include "../xrCDB/frustum.h"
 #include "xr_ioconsole.h"
 #include "xr_input.h"
@@ -117,6 +118,7 @@ void CRenderDevice::Clear()
 
 void CRenderDevice::End(void)
 {
+	bool bs_precache_finished = false;
 	PROF_EVENT("Render: End", PROF_CAT(Rendering));
 
 #ifndef DEDICATED_SERVER
@@ -132,6 +134,7 @@ void CRenderDevice::End(void)
 
 		if (!dwPrecacheFrame)
 		{
+			bs_precache_finished = true;
 #ifdef INGAME_EDITOR
             load_finished = true;
 #endif // #ifdef INGAME_EDITOR
@@ -164,6 +167,9 @@ void CRenderDevice::End(void)
 	if (g_SASH.IsBenchmarkRunning())
 		g_SASH.DisplayFrame(Device.fTimeGlobal);
 	m_pRender->End();
+	if (bs_precache_finished && black_signal::profile_enabled())
+		Msg("BS_PRECACHE v=1 event=render_end_after_precache at_us=%llu",
+			static_cast<unsigned long long>(black_signal::profile_time_us()));
 
 # ifdef INGAME_EDITOR
     if (load_finished && m_editor)
@@ -182,6 +188,9 @@ void CRenderDevice::PreCache(u32 amount, bool b_draw_loadscreen, bool b_wait_use
 #endif
 
 	dwPrecacheFrame = dwPrecacheTotal = amount;
+	if (black_signal::profile_enabled())
+		Msg("BS_PRECACHE v=1 event=begin frames=%u at_us=%llu", amount,
+			static_cast<unsigned long long>(black_signal::profile_time_us()));
 	if (amount && !precache_light && g_pGameLevel && g_loading_events.empty())
 	{
 		precache_light = ::Render->light_create();
@@ -420,9 +429,13 @@ void CRenderDevice::on_idle()
 	}
 
 	// The perf hub raises the gate in seqFrame, so it holds from FrameMove to the next
+	const u32 bs_precache_remaining = dwPrecacheFrame;
+	const bool bs_trace_precache = bs_precache_remaining && black_signal::profile_enabled();
+	const auto bs_move_begin = bs_trace_precache ? black_signal::profile_time_us() : 0;
 	if (frame_record_on)
 		frame_record.start = CPU::QPC();
 	FrameMove();
+	const auto bs_move_end = bs_trace_precache ? black_signal::profile_time_us() : 0;
 	const bool record = frame_record_on;
 
     if (g_pGamePersistent != nullptr)
@@ -549,6 +562,7 @@ void CRenderDevice::on_idle()
 #endif // ECO_RENDER END
 	if (record)
 		frame_record.cap[1] = CPU::QPC();
+	const auto bs_draw_begin = bs_trace_precache ? black_signal::profile_time_us() : 0;
 
 #ifndef DEDICATED_SERVER
 	Statistic->RenderTOTAL_Real.FrameStart();
@@ -574,12 +588,25 @@ void CRenderDevice::on_idle()
 	Statistic->RenderTOTAL.accum = Statistic->RenderTOTAL_Real.accum;
 #endif 
 	Device.isRendering = false;
+	const auto bs_draw_end = bs_trace_precache ? black_signal::profile_time_us() : 0;
 
 	if (record)
 		frame_record.join[0] = CPU::QPC();
 	{
 		PROF_EVENT("secondary_tasks.wait", PROF_CAT(Wait));
 		secondary_tasks.wait();
+	}
+	if (bs_trace_precache)
+	{
+		const auto bs_join_end = black_signal::profile_time_us();
+		// CPU wall intervals, including driver waits; these are not GPU timestamps.
+		Msg("BS_PRECACHE_FRAME v=1 remaining=%u move_us=%llu setup_us=%llu draw_end_us=%llu join_us=%llu total_us=%llu",
+			bs_precache_remaining,
+			static_cast<unsigned long long>(bs_move_end - bs_move_begin),
+			static_cast<unsigned long long>(bs_draw_begin - bs_move_end),
+			static_cast<unsigned long long>(bs_draw_end - bs_draw_begin),
+			static_cast<unsigned long long>(bs_join_end - bs_draw_end),
+			static_cast<unsigned long long>(bs_join_end - bs_move_begin));
 	}
 	if (record)
 	{
@@ -772,6 +799,11 @@ ENGINE_API BOOL bShowPauseString = TRUE;
 void CRenderDevice::Pause(BOOL bOn, BOOL bTimer, BOOL bSound, LPCSTR reason)
 {
 	PROF_EVENT(PROF_CAT(GameLogic));
+	if (black_signal::profile_enabled())
+		Msg("BS_PAUSE v=1 before=%u on=%u timer=%u sound=%u at_us=%llu reason=%s",
+			static_cast<unsigned>(Paused()), static_cast<unsigned>(bOn),
+			static_cast<unsigned>(bTimer), static_cast<unsigned>(bSound),
+			static_cast<unsigned long long>(black_signal::profile_time_us()), reason ? reason : "unknown");
 
 	static int snd_emitters_ = -1;
 
